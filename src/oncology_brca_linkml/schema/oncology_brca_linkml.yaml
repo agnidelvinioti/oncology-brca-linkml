@@ -1,0 +1,22 @@
+id: https://w3id.org/agnidelvinioti/oncology-brca
+name: oncology_brca
+title: Oncology BRCA clinical model
+version: 0.1.0
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  oncology_brca: https://w3id.org/agnidelvinioti/oncology-brca/
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  MONDO: http://purl.obolibrary.org/obo/MONDO_
+default_prefix: oncology_brca
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Patient:
+    description: A person with breast cancer in the TCGA BRCA cohort.
+    attributes:
+      id:
+        identifier: true
+        description: TCGA patient barcode, e.g. TCGA-3C-AALI.

@@ -1,0 +1,98 @@
+from __future__ import annotations
+
+import re
+import sys
+from datetime import (
+    date,
+    datetime,
+    time
+)
+from decimal import Decimal
+from enum import Enum
+from typing import (
+    Any,
+    ClassVar,
+    Literal,
+    Optional,
+    Union
+)
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    RootModel,
+    SerializationInfo,
+    SerializerFunctionWrapHandler,
+    field_validator,
+    model_serializer
+)
+
+
+metamodel_version = "1.12.0"
+version = "0.1.0"
+
+
+class ConfiguredBaseModel(BaseModel):
+    model_config = ConfigDict(
+        serialize_by_alias = True,
+        validate_by_name = True,
+        validate_assignment = True,
+        validate_default = True,
+        extra = "forbid",
+        arbitrary_types_allowed = True,
+        use_enum_values = True,
+        strict = False,
+    )
+
+
+
+
+
+class LinkMLMeta(RootModel):
+    root: dict[str, Any] = {}
+    model_config = ConfigDict(frozen=True)
+
+    def __getattr__(self, key:str):
+        return getattr(self.root, key)
+
+    def __getitem__(self, key:str):
+        return self.root[key]
+
+    def __setitem__(self, key:str, value):
+        self.root[key] = value
+
+    def __contains__(self, key:str) -> bool:
+        return key in self.root
+
+
+linkml_meta = LinkMLMeta({'default_prefix': 'oncology_brca',
+     'default_range': 'string',
+     'id': 'https://w3id.org/agnidelvinioti/oncology-brca',
+     'imports': ['linkml:types'],
+     'license': 'MIT',
+     'name': 'oncology_brca',
+     'prefixes': {'MONDO': {'prefix_prefix': 'MONDO',
+                            'prefix_reference': 'http://purl.obolibrary.org/obo/MONDO_'},
+                  'NCIT': {'prefix_prefix': 'NCIT',
+                           'prefix_reference': 'http://purl.obolibrary.org/obo/NCIT_'},
+                  'linkml': {'prefix_prefix': 'linkml',
+                             'prefix_reference': 'https://w3id.org/linkml/'},
+                  'oncology_brca': {'prefix_prefix': 'oncology_brca',
+                                    'prefix_reference': 'https://w3id.org/agnidelvinioti/oncology-brca/'}},
+     'source_file': 'src/oncology_brca_linkml/schema/oncology_brca_linkml.yaml',
+     'title': 'Oncology BRCA clinical model'} )
+
+
+class Patient(ConfiguredBaseModel):
+    """
+    A person with breast cancer in the TCGA BRCA cohort.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca'})
+
+    id: str = Field(default=..., description="""TCGA patient barcode, e.g. TCGA-3C-AALI.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient']} })
+
+
+# Model rebuild
+# see https://pydantic-docs.helpmanual.io/usage/models/#rebuilding-a-model
+Patient.model_rebuild()
