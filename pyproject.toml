@@ -26,6 +26,8 @@ dev = [
     "mkdocs-pymdownx-material-extras>=2.5.6",
     "jupyter>=1.0.0",
     "mknotebooks>= 0.8.0",
+    "pandas>=2.3.3",
+    "nbstripout>=0.9.2",
 ]
 
 # See https://hatch.pypa.io/latest/config/build/#file-selection for how to
