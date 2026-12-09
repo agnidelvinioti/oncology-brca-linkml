@@ -1,0 +1,17 @@
+# Changes here will be overwritten by Copier
+_commit: v0.5.0
+_src_path: https://github.com/linkml/linkml-project-copier
+add_example: false
+copyright_year: '2026'
+email: agni.delvinioti@gmail.com
+existing_license_file: ''
+full_name: Agni Delvinioti
+gh_action_docs_preview: true
+gh_action_pypi: true
+github_org: agnidelvinioti
+license: MIT
+project_description: Oncology clinical data model - TCGA Breast Invasive Carcinoma
+    - Linkml
+project_name: oncology-brca-linkml
+project_slug: oncology_brca_linkml
+
