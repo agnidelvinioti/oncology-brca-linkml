@@ -21,6 +21,10 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Cohort/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Curie/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -42,6 +46,10 @@
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Double/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/EthnicityEnum/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -77,6 +85,14 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/RaceEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/SexEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Sparqlpath/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -97,11 +113,31 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/age_at_diagnosis/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/ethnicity/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/id/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/oncology_brca/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/patients/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/race/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/sex/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
 </urlset>
