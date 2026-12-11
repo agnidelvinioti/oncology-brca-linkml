@@ -302,6 +302,7 @@ enums:
   SexEnum:
     name: SexEnum
     definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/SexEnum
+    description: Sex of the patient.
     from_schema: https://w3id.org/agnidelvinioti/oncology-brca
     permissible_values:
       male:
@@ -315,6 +316,7 @@ enums:
   RaceEnum:
     name: RaceEnum
     definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/RaceEnum
+    description: Race of the patient.
     from_schema: https://w3id.org/agnidelvinioti/oncology-brca
     permissible_values:
       white:
@@ -336,6 +338,7 @@ enums:
   EthnicityEnum:
     name: EthnicityEnum
     definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/EthnicityEnum
+    description: Ethnicity of the patient.
     from_schema: https://w3id.org/agnidelvinioti/oncology-brca
     permissible_values:
       hispanic_or_latino:
@@ -346,6 +349,34 @@ enums:
         text: not_hispanic_or_latino
         description: Not Hispanic or Latino
         meaning: NCIT:C41222
+  CancerSubTypeEnum:
+    name: CancerSubTypeEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/CancerSubTypeEnum
+    description: PAM50 intrinsic subtypes.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      luminal_a:
+        text: luminal_a
+        description: Luminal A
+        meaning: NCIT:C53554
+      luminal_b:
+        text: luminal_b
+        description: Luminal B
+        meaning: NCIT:C53555
+      her2_enriched:
+        text: her2_enriched
+        description: HER2-enriched (by gene expression). Not the same as clinical
+          HER2-positive (IHC/ISH), so only a close match.
+        close_mappings:
+        - NCIT:C53556
+      basal_like:
+        text: basal_like
+        description: Basal-like
+        meaning: NCIT:C53558
+      normal_like:
+        text: normal_like
+        description: Normal breast-like
+        meaning: NCIT:C53557
 slots:
   cohort__patients:
     name: cohort__patients
@@ -365,7 +396,7 @@ slots:
     description: TCGA patient barcode, e.g. TCGA-3C-AALI.
     from_schema: https://w3id.org/agnidelvinioti/oncology-brca
     exact_mappings:
-    - OMOP:person_source_value
+    - omop:person_source_value
     slot_uri: oncology_brca:id
     identifier: true
     alias: id
@@ -429,6 +460,65 @@ slots:
     domain_of:
     - Patient
     range: RaceEnum
+  patient__diagnosis:
+    name: patient__diagnosis
+    description: The primary tumor diagnosis information for the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:diagnosis
+    alias: diagnosis
+    owner: Patient
+    domain_of:
+    - Patient
+    range: PrimaryTumor
+    inlined: true
+    inlined_as_list: true
+  primaryTumor__icd10_code:
+    name: primaryTumor__icd10_code
+    description: The ICD-10 code for the diagnosis, e.g. C50.9.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    close_mappings:
+    - omop:condition_source_value
+    slot_uri: oncology_brca:icd10_code
+    alias: icd10_code
+    owner: PrimaryTumor
+    domain_of:
+    - PrimaryTumor
+    range: string
+    pattern: ^[A-Z][0-9]{2}(\.[0-9])?$
+  primaryTumor__icdo3_site:
+    name: primaryTumor__icdo3_site
+    description: The ICD-O-3 site, e.g. C50.9.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:icdo3_site
+    alias: icdo3_site
+    owner: PrimaryTumor
+    domain_of:
+    - PrimaryTumor
+    range: string
+    pattern: ^[A-Z][0-9]{2}(\.[0-9])?$
+  primaryTumor__icdo3_histology:
+    name: primaryTumor__icdo3_histology
+    description: The ICD-O-3 histology code for the diagnosis, e.g. 8500/3.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:icdo3_histology
+    alias: icdo3_histology
+    owner: PrimaryTumor
+    domain_of:
+    - PrimaryTumor
+    range: string
+    pattern: ^[0-9]{4}/[0-9]$
+  primaryTumor__pam50_subtype:
+    name: primaryTumor__pam50_subtype
+    description: The PAM50 molecular subtype of the tumor, e.g. Luminal A.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:measurement
+    slot_uri: oncology_brca:pam50_subtype
+    alias: pam50_subtype
+    owner: PrimaryTumor
+    domain_of:
+    - PrimaryTumor
+    range: CancerSubTypeEnum
 classes:
   Cohort:
     name: Cohort
@@ -459,12 +549,13 @@ classes:
     - patient__sex
     - patient__ethnicity
     - patient__race
+    - patient__diagnosis
     attributes:
       id:
         name: id
         description: TCGA patient barcode, e.g. TCGA-3C-AALI.
         exact_mappings:
-        - OMOP:person_source_value
+        - omop:person_source_value
         identifier: true
         pattern: ^TCGA-[A-Z0-9]{2}-[A-Z0-9]{4}$
       age_at_diagnosis:
@@ -494,9 +585,50 @@ classes:
         - omop:race_concept_id
         slot_uri: NCIT:C17049
         range: RaceEnum
+      diagnosis:
+        name: diagnosis
+        description: The primary tumor diagnosis information for the patient.
+        range: PrimaryTumor
     class_uri: oncology_brca:Patient
+  PrimaryTumor:
+    name: PrimaryTumor
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/PrimaryTumor
+    description: A diagnosis of breast cancer for a patient in the TCGA BRCA cohort.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    close_mappings:
+    - omop:condition_occurrence
+    slots:
+    - primaryTumor__icd10_code
+    - primaryTumor__icdo3_site
+    - primaryTumor__icdo3_histology
+    - primaryTumor__pam50_subtype
+    attributes:
+      icd10_code:
+        name: icd10_code
+        description: The ICD-10 code for the diagnosis, e.g. C50.9.
+        close_mappings:
+        - omop:condition_source_value
+        range: string
+        pattern: ^[A-Z][0-9]{2}(\.[0-9])?$
+      icdo3_site:
+        name: icdo3_site
+        description: The ICD-O-3 site, e.g. C50.9.
+        range: string
+        pattern: ^[A-Z][0-9]{2}(\.[0-9])?$
+      icdo3_histology:
+        name: icdo3_histology
+        description: The ICD-O-3 histology code for the diagnosis, e.g. 8500/3.
+        range: string
+        pattern: ^[0-9]{4}/[0-9]$
+      pam50_subtype:
+        name: pam50_subtype
+        description: The PAM50 molecular subtype of the tumor, e.g. Luminal A.
+        related_mappings:
+        - omop:measurement
+        range: CancerSubTypeEnum
+    class_uri: oncology_brca:PrimaryTumor
 metamodel_version: 1.12.0
 source_file: oncology_brca_linkml.yaml
-source_file_date: '2026-12-11T13:27:29'
-source_file_size: 2660
+source_file_date: '2026-12-11T13:51:18'
+source_file_size: 4412
 

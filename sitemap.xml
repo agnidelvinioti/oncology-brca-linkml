@@ -21,6 +21,10 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/CancerSubTypeEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Cohort/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -85,6 +89,10 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/PrimaryTumor/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/RaceEnum/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -117,7 +125,23 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/diagnosis/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/ethnicity/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/icd10_code/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/icdo3_histology/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/icdo3_site/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -126,6 +150,10 @@
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/oncology_brca/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/pam50_subtype/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>

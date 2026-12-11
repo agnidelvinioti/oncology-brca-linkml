@@ -566,6 +566,10 @@
 <td><a href="Patient/">Patient</a></td>
 <td>A person with breast cancer in the TCGA BRCA cohort</td>
 </tr>
+<tr>
+<td><a href="PrimaryTumor/">PrimaryTumor</a></td>
+<td>A diagnosis of breast cancer for a patient in the TCGA BRCA cohort</td>
+</tr>
 </tbody>
 </table>
 <h2 id="slots">Slots</h2>
@@ -582,12 +586,32 @@
 <td>Age of the patient at diagnosis</td>
 </tr>
 <tr>
+<td><a href="diagnosis/">diagnosis</a></td>
+<td>The primary tumor diagnosis information for the patient</td>
+</tr>
+<tr>
 <td><a href="ethnicity/">ethnicity</a></td>
 <td>Ethnicity of the patient</td>
 </tr>
 <tr>
+<td><a href="icd10_code/">icd10_code</a></td>
+<td>The ICD-10 code for the diagnosis, e</td>
+</tr>
+<tr>
+<td><a href="icdo3_histology/">icdo3_histology</a></td>
+<td>The ICD-O-3 histology code for the diagnosis, e</td>
+</tr>
+<tr>
+<td><a href="icdo3_site/">icdo3_site</a></td>
+<td>The ICD-O-3 site, e</td>
+</tr>
+<tr>
 <td><a href="id/">id</a></td>
 <td>TCGA patient barcode, e</td>
+</tr>
+<tr>
+<td><a href="pam50_subtype/">pam50_subtype</a></td>
+<td>The PAM50 molecular subtype of the tumor, e</td>
 </tr>
 <tr>
 <td><a href="patients/">patients</a></td>
@@ -613,16 +637,20 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="CancerSubTypeEnum/">CancerSubTypeEnum</a></td>
+<td>PAM50 intrinsic subtypes</td>
+</tr>
+<tr>
 <td><a href="EthnicityEnum/">EthnicityEnum</a></td>
-<td></td>
+<td>Ethnicity of the patient</td>
 </tr>
 <tr>
 <td><a href="RaceEnum/">RaceEnum</a></td>
-<td></td>
+<td>Race of the patient</td>
 </tr>
 <tr>
 <td><a href="SexEnum/">SexEnum</a></td>
-<td></td>
+<td>Sex of the patient</td>
 </tr>
 </tbody>
 </table>
