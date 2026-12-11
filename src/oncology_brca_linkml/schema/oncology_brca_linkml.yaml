@@ -62,6 +62,9 @@ classes:
       diagnosis:
         range: PrimaryTumor
         description:  The primary tumor diagnosis information for the patient.
+      outcome:
+        range: Outcome
+        description: The outcome information for the patient.
     exact_mappings:
       - omop:person 
 
@@ -92,6 +95,7 @@ classes:
         description: The tumor stage at diagnosis, e.g. Stage II.
         related_mappings:
           - omop:measurement.measurement_event_id
+
     close_mappings:
       - omop:condition_occurrence
 
@@ -124,6 +128,33 @@ classes:
     related_mappings:
       - omop:measurement
 
+  Outcome:
+    description: The outcome information for a breast cancer diagnosis.
+    attributes:
+      os_status:
+        range: OsEnum
+        description: The patient is still alive or deceased.
+        slot_uri: NCIT:C25717
+        related_mappings:
+          - omop:death
+      os_months:
+        range: float
+        description: The overall survival time for the patient in months.
+        minimum_value: 0
+        slot_uri: NCIT:C125201
+      dfs_status:
+        range: DfsEnum
+        description: The patient is still disease-free or has had a recurrence. 
+        related_mappings:
+          - omop:condition_occurrence
+          - omop:episode
+      dfs_months:
+        range: float 
+        description: The disease-free survival time for the patient in months.
+        minimum_value: 0       
+        slot_uri: NCIT:C17751
+    related_mappings:
+      - omop:death
 enums:
 
   SexEnum:
@@ -266,3 +297,23 @@ enums:
       m0:         {description: M0,        meaning: NCIT:C48699, related_mappings: [NCIT:C49008]}
       cm0_i_plus: {description: CM0 (I+),  meaning: NCIT:C95956, related_mappings: [NCIT:C88372]}
       m1:         {description: M1,        meaning: NCIT:C48700, related_mappings: [NCIT:C49009]}
+
+  OsEnum:
+    description: Overall survival status of the patient.
+    permissible_values:
+      alive:
+        description: Alive
+        meaning: NCIT:C37987
+      deceased:
+        description: Deceased
+        meaning: NCIT:C28554 
+
+  DfsEnum:
+    description: Disease-free survival status of the patient.
+    permissible_values:
+      disease_free:
+        description: Disease-free
+        meaning: NCIT:C173158
+      recurrence_or_progression:
+        description: Recurrence or progression
+        close_mappings: [NCIT:C38155, NCIT:C17747]

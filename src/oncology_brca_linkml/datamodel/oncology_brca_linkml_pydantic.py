@@ -395,6 +395,34 @@ class PathologicMStageEnum(str, Enum):
     """
 
 
+class OsEnum(str, Enum):
+    """
+    Overall survival status of the patient.
+    """
+    alive = "alive"
+    """
+    Alive
+    """
+    deceased = "deceased"
+    """
+    Deceased
+    """
+
+
+class DfsEnum(str, Enum):
+    """
+    Disease-free survival status of the patient.
+    """
+    disease_free = "disease_free"
+    """
+    Disease-free
+    """
+    recurrence_or_progression = "recurrence_or_progression"
+    """
+    Recurrence or progression
+    """
+
+
 
 class Cohort(ConfiguredBaseModel):
     """
@@ -425,6 +453,7 @@ class Patient(ConfiguredBaseModel):
          'exact_mappings': ['omop:race_concept_id'],
          'slot_uri': 'NCIT:C17049'} })
     diagnosis: Optional[PrimaryTumor] = Field(default=None, description="""The primary tumor diagnosis information for the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient']} })
+    outcome: Optional[Outcome] = Field(default=None, description="""The outcome information for the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient']} })
 
     @field_validator('id')
     def pattern_id(cls, v):
@@ -513,9 +542,26 @@ class Staging(ConfiguredBaseModel):
          'related_mappings': ['omop:measurement.measurement_concept_id']} })
 
 
+class Outcome(ConfiguredBaseModel):
+    """
+    The outcome information for a breast cancer diagnosis.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca',
+         'related_mappings': ['omop:death']})
+
+    os_status: Optional[OsEnum] = Field(default=None, description="""The patient is still alive or deceased.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'],
+         'related_mappings': ['omop:death'],
+         'slot_uri': 'NCIT:C25717'} })
+    os_months: Optional[float] = Field(default=None, description="""The overall survival time for the patient in months.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'], 'slot_uri': 'NCIT:C125201'} })
+    dfs_status: Optional[DfsEnum] = Field(default=None, description="""The patient is still disease-free or has had a recurrence.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'],
+         'related_mappings': ['omop:condition_occurrence', 'omop:episode']} })
+    dfs_months: Optional[float] = Field(default=None, description="""The disease-free survival time for the patient in months.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'], 'slot_uri': 'NCIT:C17751'} })
+
+
 # Model rebuild
 # see https://pydantic-docs.helpmanual.io/usage/models/#rebuilding-a-model
 Cohort.model_rebuild()
 Patient.model_rebuild()
 PrimaryTumor.model_rebuild()
 Staging.model_rebuild()
+Outcome.model_rebuild()

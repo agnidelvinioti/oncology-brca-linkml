@@ -55,7 +55,7 @@ from rdflib import (
     URIRef
 )
 
-from linkml_runtime.linkml_model.types import Integer, String
+from linkml_runtime.linkml_model.types import Float, Integer, String
 
 metamodel_version = "1.12.0"
 version = "0.1.0"
@@ -116,6 +116,7 @@ class Patient(YAMLRoot):
     ethnicity: Optional[Union[str, "EthnicityEnum"]] = None
     race: Optional[Union[str, "RaceEnum"]] = None
     diagnosis: Optional[Union[dict, "PrimaryTumor"]] = None
+    outcome: Optional[Union[dict, "Outcome"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -137,6 +138,9 @@ class Patient(YAMLRoot):
 
         if self.diagnosis is not None and not isinstance(self.diagnosis, PrimaryTumor):
             self.diagnosis = PrimaryTumor(**as_dict(self.diagnosis))
+
+        if self.outcome is not None and not isinstance(self.outcome, Outcome):
+            self.outcome = Outcome(**as_dict(self.outcome))
 
         super().__post_init__(**kwargs)
 
@@ -211,6 +215,39 @@ class Staging(YAMLRoot):
 
         if self.pathologic_m_stage is not None and not isinstance(self.pathologic_m_stage, PathologicMStageEnum):
             self.pathologic_m_stage = PathologicMStageEnum(self.pathologic_m_stage)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class Outcome(YAMLRoot):
+    """
+    The outcome information for a breast cancer diagnosis.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = ONCOLOGY_BRCA["Outcome"]
+    class_class_curie: ClassVar[str] = "oncology_brca:Outcome"
+    class_name: ClassVar[str] = "Outcome"
+    class_model_uri: ClassVar[URIRef] = ONCOLOGY_BRCA.Outcome
+
+    os_status: Optional[Union[str, "OsEnum"]] = None
+    os_months: Optional[float] = None
+    dfs_status: Optional[Union[str, "DfsEnum"]] = None
+    dfs_months: Optional[float] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.os_status is not None and not isinstance(self.os_status, OsEnum):
+            self.os_status = OsEnum(self.os_status)
+
+        if self.os_months is not None and not isinstance(self.os_months, float):
+            self.os_months = float(self.os_months)
+
+        if self.dfs_status is not None and not isinstance(self.dfs_status, DfsEnum):
+            self.dfs_status = DfsEnum(self.dfs_status)
+
+        if self.dfs_months is not None and not isinstance(self.dfs_months, float):
+            self.dfs_months = float(self.dfs_months)
 
         super().__post_init__(**kwargs)
 
@@ -556,6 +593,41 @@ class PathologicMStageEnum(EnumDefinitionImpl):
         description="""Distant metastasis (M) category, as recorded in TCGA PATH_M_STAGE. meaning = generic NCIt M term; related_mappings = breast-specific NCIt terms where they exist.""",
     )
 
+class OsEnum(EnumDefinitionImpl):
+    """
+    Overall survival status of the patient.
+    """
+    alive = PermissibleValue(
+        text="alive",
+        description="Alive",
+        meaning=NCIT["C37987"])
+    deceased = PermissibleValue(
+        text="deceased",
+        description="Deceased",
+        meaning=NCIT["C28554"])
+
+    _defn = EnumDefinition(
+        name="OsEnum",
+        description="Overall survival status of the patient.",
+    )
+
+class DfsEnum(EnumDefinitionImpl):
+    """
+    Disease-free survival status of the patient.
+    """
+    disease_free = PermissibleValue(
+        text="disease_free",
+        description="Disease-free",
+        meaning=NCIT["C173158"])
+    recurrence_or_progression = PermissibleValue(
+        text="recurrence_or_progression",
+        description="Recurrence or progression")
+
+    _defn = EnumDefinition(
+        name="DfsEnum",
+        description="Disease-free survival status of the patient.",
+    )
+
 # Slots
 class slots:
     pass
@@ -581,6 +653,9 @@ slots.patient__race = Slot(uri=NCIT.C17049, name="patient__race", curie=NCIT.cur
 
 slots.patient__diagnosis = Slot(uri=ONCOLOGY_BRCA.diagnosis, name="patient__diagnosis", curie=ONCOLOGY_BRCA.curie('diagnosis'),
                    model_uri=ONCOLOGY_BRCA.patient__diagnosis, domain=None, range=Optional[Union[dict, PrimaryTumor]])
+
+slots.patient__outcome = Slot(uri=ONCOLOGY_BRCA.outcome, name="patient__outcome", curie=ONCOLOGY_BRCA.curie('outcome'),
+                   model_uri=ONCOLOGY_BRCA.patient__outcome, domain=None, range=Optional[Union[dict, Outcome]])
 
 slots.primaryTumor__icd10_code = Slot(uri=ONCOLOGY_BRCA.icd10_code, name="primaryTumor__icd10_code", curie=ONCOLOGY_BRCA.curie('icd10_code'),
                    model_uri=ONCOLOGY_BRCA.primaryTumor__icd10_code, domain=None, range=Optional[str],
@@ -614,3 +689,15 @@ slots.staging__pathologic_n_stage = Slot(uri=ONCOLOGY_BRCA.pathologic_n_stage, n
 
 slots.staging__pathologic_m_stage = Slot(uri=ONCOLOGY_BRCA.pathologic_m_stage, name="staging__pathologic_m_stage", curie=ONCOLOGY_BRCA.curie('pathologic_m_stage'),
                    model_uri=ONCOLOGY_BRCA.staging__pathologic_m_stage, domain=None, range=Optional[Union[str, "PathologicMStageEnum"]])
+
+slots.outcome__os_status = Slot(uri=NCIT.C25717, name="outcome__os_status", curie=NCIT.curie('C25717'),
+                   model_uri=ONCOLOGY_BRCA.outcome__os_status, domain=None, range=Optional[Union[str, "OsEnum"]])
+
+slots.outcome__os_months = Slot(uri=NCIT.C125201, name="outcome__os_months", curie=NCIT.curie('C125201'),
+                   model_uri=ONCOLOGY_BRCA.outcome__os_months, domain=None, range=Optional[float])
+
+slots.outcome__dfs_status = Slot(uri=ONCOLOGY_BRCA.dfs_status, name="outcome__dfs_status", curie=ONCOLOGY_BRCA.curie('dfs_status'),
+                   model_uri=ONCOLOGY_BRCA.outcome__dfs_status, domain=None, range=Optional[Union[str, "DfsEnum"]])
+
+slots.outcome__dfs_months = Slot(uri=NCIT.C17751, name="outcome__dfs_months", curie=NCIT.curie('C17751'),
+                   model_uri=ONCOLOGY_BRCA.outcome__dfs_months, domain=None, range=Optional[float])

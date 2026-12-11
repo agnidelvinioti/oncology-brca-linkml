@@ -16,3 +16,8 @@ diagnosis:
     pathologic_n_stage: n0
     pathologic_m_stage: m0
 
+outcome:
+  os_status: alive
+  os_months: 131.67
+  dfs_status: disease_free
+  dfs_months: 131.67
