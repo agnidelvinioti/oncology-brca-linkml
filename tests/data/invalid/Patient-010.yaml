@@ -1,0 +1,4 @@
+# Invalid (rule): recurrence or progression without dfs_months
+id: TCGA-B6-A0X1
+outcome:
+  dfs_status: recurrence_or_progression

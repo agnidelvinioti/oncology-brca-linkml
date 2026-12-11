@@ -1,0 +1,4 @@
+# Invalid (rule): deceased without os_months
+id: TCGA-A2-A0SV
+outcome:
+  os_status: deceased
