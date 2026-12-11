@@ -704,6 +704,36 @@ enums:
         meaning: NCIT:C48700
         related_mappings:
         - NCIT:C49009
+  OsEnum:
+    name: OsEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/OsEnum
+    description: Overall survival status of the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      alive:
+        text: alive
+        description: Alive
+        meaning: NCIT:C37987
+      deceased:
+        text: deceased
+        description: Deceased
+        meaning: NCIT:C28554
+  DfsEnum:
+    name: DfsEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/DfsEnum
+    description: Disease-free survival status of the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      disease_free:
+        text: disease_free
+        description: Disease-free
+        meaning: NCIT:C173158
+      recurrence_or_progression:
+        text: recurrence_or_progression
+        description: Recurrence or progression
+        close_mappings:
+        - NCIT:C38155
+        - NCIT:C17747
 slots:
   cohort__patients:
     name: cohort__patients
@@ -797,6 +827,18 @@ slots:
     domain_of:
     - Patient
     range: PrimaryTumor
+    inlined: true
+    inlined_as_list: true
+  patient__outcome:
+    name: patient__outcome
+    description: The outcome information for the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:outcome
+    alias: outcome
+    owner: Patient
+    domain_of:
+    - Patient
+    range: Outcome
     inlined: true
     inlined_as_list: true
   primaryTumor__icd10_code:
@@ -918,6 +960,59 @@ slots:
     domain_of:
     - Staging
     range: PathologicMStageEnum
+  outcome__os_status:
+    name: outcome__os_status
+    description: The patient is still alive or deceased.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    mappings:
+    - NCIT:C25717
+    related_mappings:
+    - omop:death
+    slot_uri: NCIT:C25717
+    alias: os_status
+    owner: Outcome
+    domain_of:
+    - Outcome
+    range: OsEnum
+  outcome__os_months:
+    name: outcome__os_months
+    description: The overall survival time for the patient in months.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    mappings:
+    - NCIT:C125201
+    slot_uri: NCIT:C125201
+    alias: os_months
+    owner: Outcome
+    domain_of:
+    - Outcome
+    range: float
+    minimum_value: 0
+  outcome__dfs_status:
+    name: outcome__dfs_status
+    description: The patient is still disease-free or has had a recurrence.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:condition_occurrence
+    - omop:episode
+    slot_uri: oncology_brca:dfs_status
+    alias: dfs_status
+    owner: Outcome
+    domain_of:
+    - Outcome
+    range: DfsEnum
+  outcome__dfs_months:
+    name: outcome__dfs_months
+    description: The disease-free survival time for the patient in months.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    mappings:
+    - NCIT:C17751
+    slot_uri: NCIT:C17751
+    alias: dfs_months
+    owner: Outcome
+    domain_of:
+    - Outcome
+    range: float
+    minimum_value: 0
 classes:
   Cohort:
     name: Cohort
@@ -949,6 +1044,7 @@ classes:
     - patient__ethnicity
     - patient__race
     - patient__diagnosis
+    - patient__outcome
     attributes:
       id:
         name: id
@@ -988,6 +1084,10 @@ classes:
         name: diagnosis
         description: The primary tumor diagnosis information for the patient.
         range: PrimaryTumor
+      outcome:
+        name: outcome
+        description: The outcome information for the patient.
+        range: Outcome
     class_uri: oncology_brca:Patient
   PrimaryTumor:
     name: PrimaryTumor
@@ -1076,8 +1176,48 @@ classes:
         - omop:measurement.measurement_concept_id
         range: PathologicMStageEnum
     class_uri: oncology_brca:Staging
+  Outcome:
+    name: Outcome
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/Outcome
+    description: The outcome information for a breast cancer diagnosis.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:death
+    slots:
+    - outcome__os_status
+    - outcome__os_months
+    - outcome__dfs_status
+    - outcome__dfs_months
+    attributes:
+      os_status:
+        name: os_status
+        description: The patient is still alive or deceased.
+        related_mappings:
+        - omop:death
+        slot_uri: NCIT:C25717
+        range: OsEnum
+      os_months:
+        name: os_months
+        description: The overall survival time for the patient in months.
+        slot_uri: NCIT:C125201
+        range: float
+        minimum_value: 0
+      dfs_status:
+        name: dfs_status
+        description: The patient is still disease-free or has had a recurrence.
+        related_mappings:
+        - omop:condition_occurrence
+        - omop:episode
+        range: DfsEnum
+      dfs_months:
+        name: dfs_months
+        description: The disease-free survival time for the patient in months.
+        slot_uri: NCIT:C17751
+        range: float
+        minimum_value: 0
+    class_uri: oncology_brca:Outcome
 metamodel_version: 1.12.0
 source_file: oncology_brca_linkml.yaml
-source_file_date: '2026-12-11T14:20:20'
-source_file_size: 11643
+source_file_date: '2026-12-11T14:44:52'
+source_file_size: 13172
 

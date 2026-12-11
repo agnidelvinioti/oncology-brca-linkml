@@ -57,6 +57,10 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/DfsEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Double/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -90,6 +94,14 @@
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Objectidentifier/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/OsEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Outcome/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -157,6 +169,14 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/dfs_months/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/dfs_status/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/diagnosis/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -182,6 +202,18 @@
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/oncology_brca/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/os_months/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/os_status/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/outcome/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
