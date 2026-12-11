@@ -1393,6 +1393,27 @@ classes:
         - omop:measurement.measurement_concept_id
         range: PathologicMStageEnum
     class_uri: oncology_brca:Staging
+    rules:
+    - preconditions:
+        slot_conditions:
+          pathologic_m_stage:
+            name: pathologic_m_stage
+            equals_string: m1
+      postconditions:
+        slot_conditions:
+          ajcc_stage:
+            name: ajcc_stage
+            equals_string: stage_iv
+    - preconditions:
+        slot_conditions:
+          ajcc_stage:
+            name: ajcc_stage
+            equals_string: stage_iv
+      postconditions:
+        slot_conditions:
+          pathologic_m_stage:
+            name: pathologic_m_stage
+            equals_string: m1
   Outcome:
     name: Outcome
     definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/Outcome
@@ -1450,6 +1471,29 @@ classes:
         - omop:observation
         range: CancerStatusEnum
     class_uri: oncology_brca:Outcome
+    rules:
+    - preconditions:
+        slot_conditions:
+          os_status:
+            name: os_status
+            equals_string: deceased
+      postconditions:
+        slot_conditions:
+          os_months:
+            name: os_months
+            required: true
+    - preconditions:
+        slot_conditions:
+          dfs_status:
+            name: dfs_status
+            equals_string_in:
+            - recurrence_or_progression
+            - disease_free
+      postconditions:
+        slot_conditions:
+          dfs_months:
+            name: dfs_months
+            required: true
   Treatment:
     name: Treatment
     definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/Treatment
@@ -1484,6 +1528,6 @@ classes:
     class_uri: oncology_brca:Treatment
 metamodel_version: 1.12.0
 source_file: oncology_brca_linkml.yaml
-source_file_date: '2026-12-11T19:57:04'
-source_file_size: 16196
+source_file_date: '2026-12-11T20:17:05'
+source_file_size: 17138
 
