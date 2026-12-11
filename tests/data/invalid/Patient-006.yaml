@@ -1,9 +1,4 @@
-# Invalid: os_status uses the source label, not the enum key
+# Invalid: source label used instead of the enum key
 id: TCGA-3C-AAAU
-age_at_diagnosis: 55
-sex: female
-race: white
-ethnicity: not_hispanic_or_latino
 outcome:
   os_status: "0:LIVING"
-  os_months: 133.05

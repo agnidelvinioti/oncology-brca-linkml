@@ -1,0 +1,4 @@
+# Invalid: cancer status source label instead of the enum key
+id: TCGA-A8-A07S
+outcome:
+  cancer_status: With Tumor

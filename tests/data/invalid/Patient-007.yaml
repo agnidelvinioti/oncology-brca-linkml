@@ -1,0 +1,5 @@
+# Invalid: unquoted Yes is read by YAML as a boolean, not the enum key
+id: TCGA-3C-AALI
+primary_tumor:
+  treatment:
+    radiation_therapy: Yes

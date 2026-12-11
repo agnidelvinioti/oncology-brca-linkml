@@ -423,6 +423,38 @@ class DfsEnum(str, Enum):
     """
 
 
+class DiagnosisEnum(str):
+    pass
+
+
+class YesNoEnum(str, Enum):
+    """
+    A binary value Yes/No.
+    """
+    yes = "yes"
+    """
+    Yes
+    """
+    no = "no"
+    """
+    No
+    """
+
+
+class CancerStatusEnum(str, Enum):
+    """
+    The cancer status of the patient.
+    """
+    tumor_free = "tumor_free"
+    """
+    Tumor free
+    """
+    with_tumor = "with_tumor"
+    """
+    With tumor
+    """
+
+
 
 class Cohort(ConfiguredBaseModel):
     """
@@ -441,19 +473,28 @@ class Patient(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['omop:person'],
          'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca'})
 
-    id: str = Field(default=..., description="""TCGA patient barcode, e.g. TCGA-3C-AALI.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient'], 'exact_mappings': ['omop:person_source_value']} })
-    age_at_diagnosis: Optional[int] = Field(default=None, description="""Age of the patient at diagnosis.""", ge=0, le=120, json_schema_extra = { "linkml_meta": {'domain_of': ['Patient']} })
+    id: str = Field(default=..., description="""TCGA patient barcode, e.g. TCGA-3C-AALI.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient'],
+         'exact_mappings': ['omop:person_source_value'],
+         'examples': [{'value': 'TCGA-3C-AALI'}]} })
+    age_at_diagnosis: Optional[int] = Field(default=None, description="""Age of the patient at diagnosis.""", ge=0, le=120, json_schema_extra = { "linkml_meta": {'domain_of': ['Patient'], 'examples': [{'value': '50'}]} })
     sex: Optional[SexEnum] = Field(default=None, description="""Sex of the patient.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['omop:gender_concept_id'],
          'domain_of': ['Patient'],
+         'examples': [{'value': 'female'}],
          'slot_uri': 'NCIT:C28421'} })
     ethnicity: Optional[EthnicityEnum] = Field(default=None, description="""Ethnicity of the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient'],
          'exact_mappings': ['omop:ethnicity_concept_id'],
+         'examples': [{'value': 'not_hispanic_or_latino'}],
          'slot_uri': 'NCIT:C93563'} })
     race: Optional[RaceEnum] = Field(default=None, description="""Race of the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient'],
          'exact_mappings': ['omop:race_concept_id'],
+         'examples': [{'value': 'black_or_african_american'}],
          'slot_uri': 'NCIT:C17049'} })
-    diagnosis: Optional[PrimaryTumor] = Field(default=None, description="""The primary tumor diagnosis information for the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient']} })
+    primary_tumor: Optional[PrimaryTumor] = Field(default=None, description="""The primary tumor diagnosis information for the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient']} })
     outcome: Optional[Outcome] = Field(default=None, description="""The outcome information for the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient']} })
+    prior_malignancy: Optional[YesNoEnum] = Field(default=None, description="""Whether the patient had a prior malignancy or not.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient'],
+         'examples': [{'value': 'no'}],
+         'related_mappings': ['omop:observation'],
+         'slot_uri': 'NCIT:C18849'} })
 
     @field_validator('id')
     def pattern_id(cls, v):
@@ -476,13 +517,20 @@ class PrimaryTumor(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'close_mappings': ['omop:condition_occurrence'],
          'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca'})
 
-    icd10_code: Optional[str] = Field(default=None, description="""The ICD-10 code for the diagnosis, e.g. C50.9.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['omop:condition_source_value'],
-         'domain_of': ['PrimaryTumor']} })
-    icdo3_site: Optional[str] = Field(default=None, description="""The ICD-O-3 site, e.g. C50.9.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor']} })
-    icdo3_histology: Optional[str] = Field(default=None, description="""The ICD-O-3 histology code for the diagnosis, e.g. 8500/3.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor']} })
-    pam50_subtype: Optional[CancerSubTypeEnum] = Field(default=None, description="""The PAM50 molecular subtype of the tumor, e.g. Luminal A.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'], 'related_mappings': ['omop:measurement']} })
-    tumor_stage: Optional[Staging] = Field(default=None, description="""The tumor stage at diagnosis, e.g. Stage II.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'],
+    icd10_code: Optional[str] = Field(default=None, description="""The ICD-10 code for the diagnosis.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['omop:condition_source_value'],
+         'domain_of': ['PrimaryTumor'],
+         'examples': [{'value': 'C50.9'}]} })
+    icdo3_site: Optional[str] = Field(default=None, description="""The ICD-O-3 site.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'], 'examples': [{'value': 'C50.9'}]} })
+    icdo3_histology: Optional[str] = Field(default=None, description="""The ICD-O-3 histology code for the diagnosis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'], 'examples': [{'value': '8500/3'}]} })
+    pam50_subtype: Optional[CancerSubTypeEnum] = Field(default=None, description="""The PAM50 molecular subtype of the tumor.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'],
+         'examples': [{'value': 'her2_enriched'}],
+         'related_mappings': ['omop:measurement']} })
+    tumor_stage: Optional[Staging] = Field(default=None, description="""The tumor stage at diagnosis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'],
          'related_mappings': ['omop:measurement.measurement_event_id']} })
+    diagnosis: Optional[DiagnosisEnum] = Field(default=None, description="""The primary diagnosis of the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'],
+         'exact_mappings': ['omop:condition_concept_id'],
+         'examples': [{'value': 'MONDO:0004953'}]} })
+    treatment: Optional[Treatment] = Field(default=None, description="""The treatment information for the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor']} })
 
     @field_validator('icd10_code')
     def pattern_icd10_code(cls, v):
@@ -531,14 +579,18 @@ class Staging(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca',
          'related_mappings': ['omop:measurement']})
 
-    ajcc_stage: Optional[AJCCStageEnum] = Field(default=None, description="""The AJCC stage of the tumor at diagnosis, e.g. Stage II.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+    ajcc_stage: Optional[AJCCStageEnum] = Field(default=None, description="""The AJCC stage of the tumor at diagnosis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+         'examples': [{'value': 'stage_iib'}],
          'related_mappings': ['omop:measurement.measurement_concept_id']} })
-    ajcc_version: Optional[AJCCEditionEnum] = Field(default=None, description="""The version of the AJCC staging system used.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging']} })
-    pathologic_t_stage: Optional[PathologicTStageEnum] = Field(default=None, description="""The pathologic T stage of the tumor at diagnosis, e.g. T1.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+    ajcc_version: Optional[AJCCEditionEnum] = Field(default=None, description="""The version of the AJCC staging system used.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'], 'examples': [{'value': 'ajcc_6th'}]} })
+    pathologic_t_stage: Optional[PathologicTStageEnum] = Field(default=None, description="""The pathologic T stage of the tumor at diagnosis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+         'examples': [{'value': 't2'}],
          'related_mappings': ['omop:measurement.measurement_concept_id']} })
-    pathologic_n_stage: Optional[PathologicNStageEnum] = Field(default=None, description="""The pathologic N stage of the tumor at diagnosis, e.g. N0.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+    pathologic_n_stage: Optional[PathologicNStageEnum] = Field(default=None, description="""The pathologic N stage of the tumor at diagnosis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+         'examples': [{'value': 'n1a'}],
          'related_mappings': ['omop:measurement.measurement_concept_id']} })
-    pathologic_m_stage: Optional[PathologicMStageEnum] = Field(default=None, description="""The pathologic M stage of the tumor at diagnosis, e.g. M0.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+    pathologic_m_stage: Optional[PathologicMStageEnum] = Field(default=None, description="""The pathologic M stage of the tumor at diagnosis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+         'examples': [{'value': 'm0'}],
          'related_mappings': ['omop:measurement.measurement_concept_id']} })
 
 
@@ -550,12 +602,38 @@ class Outcome(ConfiguredBaseModel):
          'related_mappings': ['omop:death']})
 
     os_status: Optional[OsEnum] = Field(default=None, description="""The patient is still alive or deceased.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'],
+         'examples': [{'value': 'alive'}],
          'related_mappings': ['omop:death'],
          'slot_uri': 'NCIT:C25717'} })
-    os_months: Optional[float] = Field(default=None, description="""The overall survival time for the patient in months.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'], 'slot_uri': 'NCIT:C125201'} })
+    os_months: Optional[float] = Field(default=None, description="""The overall survival time for the patient in months.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'],
+         'examples': [{'value': '131.67'}],
+         'slot_uri': 'NCIT:C125201'} })
     dfs_status: Optional[DfsEnum] = Field(default=None, description="""The patient is still disease-free or has had a recurrence.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'],
+         'examples': [{'value': 'disease_free'}],
          'related_mappings': ['omop:condition_occurrence', 'omop:episode']} })
-    dfs_months: Optional[float] = Field(default=None, description="""The disease-free survival time for the patient in months.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'], 'slot_uri': 'NCIT:C17751'} })
+    dfs_months: Optional[float] = Field(default=None, description="""The disease-free survival time for the patient in months.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'],
+         'examples': [{'value': '131.67'}],
+         'slot_uri': 'NCIT:C17751'} })
+    cancer_status: Optional[CancerStatusEnum] = Field(default=None, description="""The patient is tumor free or with tumor.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'],
+         'examples': [{'value': 'tumor_free'}],
+         'related_mappings': ['omop:observation']} })
+
+
+class Treatment(ConfiguredBaseModel):
+    """
+    The treatment information for a breast cancer diagnosis.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca',
+         'related_mappings': ['omop:drug_exposure', 'omop:episode']})
+
+    radiation_therapy: Optional[YesNoEnum] = Field(default=None, description="""Whether the patient had radiation therapy or not.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Treatment'],
+         'examples': [{'value': 'yes'}],
+         'related_mappings': ['omop:procedure_occurrence'],
+         'slot_uri': 'NCIT:C15313'} })
+    neoadjuvant_therapy: Optional[YesNoEnum] = Field(default=None, description="""Whether the patient had neoadjuvant therapy or not.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Treatment'],
+         'examples': [{'value': 'no'}],
+         'related_mappings': ['omop:drug_exposure', 'omop:procedure_occurrence'],
+         'slot_uri': 'NCIT:C15665'} })
 
 
 # Model rebuild
@@ -565,3 +643,4 @@ Patient.model_rebuild()
 PrimaryTumor.model_rebuild()
 Staging.model_rebuild()
 Outcome.model_rebuild()
+Treatment.model_rebuild()
