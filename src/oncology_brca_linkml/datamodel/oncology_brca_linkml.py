@@ -157,6 +157,7 @@ class PrimaryTumor(YAMLRoot):
     icdo3_site: Optional[str] = None
     icdo3_histology: Optional[str] = None
     pam50_subtype: Optional[Union[str, "CancerSubTypeEnum"]] = None
+    tumor_stage: Optional[Union[dict, "Staging"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self.icd10_code is not None and not isinstance(self.icd10_code, str):
@@ -170,6 +171,46 @@ class PrimaryTumor(YAMLRoot):
 
         if self.pam50_subtype is not None and not isinstance(self.pam50_subtype, CancerSubTypeEnum):
             self.pam50_subtype = CancerSubTypeEnum(self.pam50_subtype)
+
+        if self.tumor_stage is not None and not isinstance(self.tumor_stage, Staging):
+            self.tumor_stage = Staging(**as_dict(self.tumor_stage))
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class Staging(YAMLRoot):
+    """
+    The staging information for a breast cancer diagnosis.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = ONCOLOGY_BRCA["Staging"]
+    class_class_curie: ClassVar[str] = "oncology_brca:Staging"
+    class_name: ClassVar[str] = "Staging"
+    class_model_uri: ClassVar[URIRef] = ONCOLOGY_BRCA.Staging
+
+    ajcc_stage: Optional[Union[str, "AJCCStageEnum"]] = None
+    ajcc_version: Optional[Union[str, "AJCCEditionEnum"]] = None
+    pathologic_t_stage: Optional[Union[str, "PathologicTStageEnum"]] = None
+    pathologic_n_stage: Optional[Union[str, "PathologicNStageEnum"]] = None
+    pathologic_m_stage: Optional[Union[str, "PathologicMStageEnum"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.ajcc_stage is not None and not isinstance(self.ajcc_stage, AJCCStageEnum):
+            self.ajcc_stage = AJCCStageEnum(self.ajcc_stage)
+
+        if self.ajcc_version is not None and not isinstance(self.ajcc_version, AJCCEditionEnum):
+            self.ajcc_version = AJCCEditionEnum(self.ajcc_version)
+
+        if self.pathologic_t_stage is not None and not isinstance(self.pathologic_t_stage, PathologicTStageEnum):
+            self.pathologic_t_stage = PathologicTStageEnum(self.pathologic_t_stage)
+
+        if self.pathologic_n_stage is not None and not isinstance(self.pathologic_n_stage, PathologicNStageEnum):
+            self.pathologic_n_stage = PathologicNStageEnum(self.pathologic_n_stage)
+
+        if self.pathologic_m_stage is not None and not isinstance(self.pathologic_m_stage, PathologicMStageEnum):
+            self.pathologic_m_stage = PathologicMStageEnum(self.pathologic_m_stage)
 
         super().__post_init__(**kwargs)
 
@@ -266,6 +307,255 @@ class CancerSubTypeEnum(EnumDefinitionImpl):
         description="PAM50 intrinsic subtypes.",
     )
 
+class AJCCEditionEnum(EnumDefinitionImpl):
+    """
+    AJCC Cancer Staging Manual edition.
+    """
+    ajcc_3rd = PermissibleValue(
+        text="ajcc_3rd",
+        description="AJCC 3rd edition")
+    ajcc_4th = PermissibleValue(
+        text="ajcc_4th",
+        description="AJCC 4th edition")
+    ajcc_5th = PermissibleValue(
+        text="ajcc_5th",
+        description="AJCC 5th edition")
+    ajcc_6th = PermissibleValue(
+        text="ajcc_6th",
+        description="AJCC 6th edition")
+    ajcc_7th = PermissibleValue(
+        text="ajcc_7th",
+        description="AJCC 7th edition")
+
+    _defn = EnumDefinition(
+        name="AJCCEditionEnum",
+        description="AJCC Cancer Staging Manual edition.",
+    )
+
+class AJCCStageEnum(EnumDefinitionImpl):
+    """
+    AJCC overall stage groups. meaning = generic NCIt stage term; related_mappings = breast-specific NCIt terms (AJCC
+    v6/v7) where they exist.
+    """
+    stage_i = PermissibleValue(
+        text="stage_i",
+        description="Stage I",
+        meaning=NCIT["C27966"])
+    stage_ia = PermissibleValue(
+        text="stage_ia",
+        description="Stage IA",
+        meaning=NCIT["C27975"])
+    stage_ib = PermissibleValue(
+        text="stage_ib",
+        description="Stage IB",
+        meaning=NCIT["C27976"])
+    stage_ii = PermissibleValue(
+        text="stage_ii",
+        description="Stage II",
+        meaning=NCIT["C28054"])
+    stage_iia = PermissibleValue(
+        text="stage_iia",
+        description="Stage IIA",
+        meaning=NCIT["C27967"])
+    stage_iib = PermissibleValue(
+        text="stage_iib",
+        description="Stage IIB",
+        meaning=NCIT["C27968"])
+    stage_iii = PermissibleValue(
+        text="stage_iii",
+        description="Stage III",
+        meaning=NCIT["C27970"])
+    stage_iiia = PermissibleValue(
+        text="stage_iiia",
+        description="Stage IIIA",
+        meaning=NCIT["C27977"])
+    stage_iiib = PermissibleValue(
+        text="stage_iiib",
+        description="Stage IIIB",
+        meaning=NCIT["C27978"])
+    stage_iiic = PermissibleValue(
+        text="stage_iiic",
+        description="Stage IIIC",
+        meaning=NCIT["C27982"])
+    stage_iv = PermissibleValue(
+        text="stage_iv",
+        description="Stage IV",
+        meaning=NCIT["C27971"])
+    stage_x = PermissibleValue(
+        text="stage_x",
+        description="Stage cannot be assessed (source \"STAGE X\"). Not a stage group.",
+        meaning=NCIT["C95957"])
+
+    _defn = EnumDefinition(
+        name="AJCCStageEnum",
+        description="""AJCC overall stage groups. meaning = generic NCIt stage term; related_mappings = breast-specific NCIt terms (AJCC v6/v7) where they exist.""",
+    )
+
+class PathologicTStageEnum(EnumDefinitionImpl):
+    """
+    Pathologic primary tumour (pT) category, as recorded in TCGA PATH_T_STAGE. meaning = generic NCIt pT term;
+    related_mappings = breast-specific NCIt terms (AJCC v6/v7) where they exist. Mixed AJCC editions in the source.
+    """
+    tx = PermissibleValue(
+        text="tx",
+        description="TX (not assessed)",
+        meaning=NCIT["C48737"])
+    t1 = PermissibleValue(
+        text="t1",
+        description="T1",
+        meaning=NCIT["C48759"])
+    t1a = PermissibleValue(
+        text="t1a",
+        description="T1A",
+        meaning=NCIT["C48760"])
+    t1b = PermissibleValue(
+        text="t1b",
+        description="T1B",
+        meaning=NCIT["C48761"])
+    t1c = PermissibleValue(
+        text="t1c",
+        description="T1C",
+        meaning=NCIT["C48763"])
+    t2 = PermissibleValue(
+        text="t2",
+        description="T2",
+        meaning=NCIT["C48764"])
+    t2a = PermissibleValue(
+        text="t2a",
+        description="T2A (no breast-specific AJCC category)",
+        meaning=NCIT["C48765"])
+    t2b = PermissibleValue(
+        text="t2b",
+        description="T2B (no breast-specific AJCC category)",
+        meaning=NCIT["C48766"])
+    t3 = PermissibleValue(
+        text="t3",
+        description="T3",
+        meaning=NCIT["C48768"])
+    t3a = PermissibleValue(
+        text="t3a",
+        description="T3A (no breast-specific AJCC category)",
+        meaning=NCIT["C48769"])
+    t4 = PermissibleValue(
+        text="t4",
+        description="T4",
+        meaning=NCIT["C48772"])
+    t4b = PermissibleValue(
+        text="t4b",
+        description="T4B",
+        meaning=NCIT["C48774"])
+    t4d = PermissibleValue(
+        text="t4d",
+        description="T4D",
+        meaning=NCIT["C48776"])
+
+    _defn = EnumDefinition(
+        name="PathologicTStageEnum",
+        description="""Pathologic primary tumour (pT) category, as recorded in TCGA PATH_T_STAGE. meaning = generic NCIt pT term; related_mappings = breast-specific NCIt terms (AJCC v6/v7) where they exist. Mixed AJCC editions in the source.""",
+    )
+
+class PathologicNStageEnum(EnumDefinitionImpl):
+    """
+    Pathologic regional lymph node (pN) category, as recorded in TCGA PATH_N_STAGE. meaning = generic NCIt pN term;
+    related_mappings = breast-specific NCIt terms (AJCC v6/v7) where they exist.
+    """
+    nx = PermissibleValue(
+        text="nx",
+        description="NX (not assessed)",
+        meaning=NCIT["C48718"])
+    n0 = PermissibleValue(
+        text="n0",
+        description="N0",
+        meaning=NCIT["C48745"])
+    n0_i_minus = PermissibleValue(
+        text="n0_i_minus",
+        description="N0 (I-)",
+        meaning=NCIT["C95921"])
+    n0_i_plus = PermissibleValue(
+        text="n0_i_plus",
+        description="N0 (I+)",
+        meaning=NCIT["C95922"])
+    n0_mol_plus = PermissibleValue(
+        text="n0_mol_plus",
+        description="N0 (MOL+)",
+        meaning=NCIT["C95925"])
+    n1 = PermissibleValue(
+        text="n1",
+        description="N1",
+        meaning=NCIT["C48746"])
+    n1mi = PermissibleValue(
+        text="n1mi",
+        description="N1MI",
+        meaning=NCIT["C95955"])
+    n1a = PermissibleValue(
+        text="n1a",
+        description="N1A",
+        meaning=NCIT["C48747"])
+    n1b = PermissibleValue(
+        text="n1b",
+        description="N1B",
+        meaning=NCIT["C48748"])
+    n1c = PermissibleValue(
+        text="n1c",
+        description="N1C",
+        meaning=NCIT["C48749"])
+    n2 = PermissibleValue(
+        text="n2",
+        description="N2",
+        meaning=NCIT["C48750"])
+    n2a = PermissibleValue(
+        text="n2a",
+        description="N2A",
+        meaning=NCIT["C48751"])
+    n3 = PermissibleValue(
+        text="n3",
+        description="N3",
+        meaning=NCIT["C48754"])
+    n3a = PermissibleValue(
+        text="n3a",
+        description="N3A",
+        meaning=NCIT["C48755"])
+    n3b = PermissibleValue(
+        text="n3b",
+        description="N3B",
+        meaning=NCIT["C48756"])
+    n3c = PermissibleValue(
+        text="n3c",
+        description="N3C",
+        meaning=NCIT["C48757"])
+
+    _defn = EnumDefinition(
+        name="PathologicNStageEnum",
+        description="""Pathologic regional lymph node (pN) category, as recorded in TCGA PATH_N_STAGE. meaning = generic NCIt pN term; related_mappings = breast-specific NCIt terms (AJCC v6/v7) where they exist.""",
+    )
+
+class PathologicMStageEnum(EnumDefinitionImpl):
+    """
+    Distant metastasis (M) category, as recorded in TCGA PATH_M_STAGE. meaning = generic NCIt M term; related_mappings
+    = breast-specific NCIt terms where they exist.
+    """
+    mx = PermissibleValue(
+        text="mx",
+        description="MX (not assessed; removed in AJCC 7th edition)",
+        meaning=NCIT["C48704"])
+    m0 = PermissibleValue(
+        text="m0",
+        description="M0",
+        meaning=NCIT["C48699"])
+    cm0_i_plus = PermissibleValue(
+        text="cm0_i_plus",
+        description="CM0 (I+)",
+        meaning=NCIT["C95956"])
+    m1 = PermissibleValue(
+        text="m1",
+        description="M1",
+        meaning=NCIT["C48700"])
+
+    _defn = EnumDefinition(
+        name="PathologicMStageEnum",
+        description="""Distant metastasis (M) category, as recorded in TCGA PATH_M_STAGE. meaning = generic NCIt M term; related_mappings = breast-specific NCIt terms where they exist.""",
+    )
+
 # Slots
 class slots:
     pass
@@ -306,3 +596,21 @@ slots.primaryTumor__icdo3_histology = Slot(uri=ONCOLOGY_BRCA.icdo3_histology, na
 
 slots.primaryTumor__pam50_subtype = Slot(uri=ONCOLOGY_BRCA.pam50_subtype, name="primaryTumor__pam50_subtype", curie=ONCOLOGY_BRCA.curie('pam50_subtype'),
                    model_uri=ONCOLOGY_BRCA.primaryTumor__pam50_subtype, domain=None, range=Optional[Union[str, "CancerSubTypeEnum"]])
+
+slots.primaryTumor__tumor_stage = Slot(uri=ONCOLOGY_BRCA.tumor_stage, name="primaryTumor__tumor_stage", curie=ONCOLOGY_BRCA.curie('tumor_stage'),
+                   model_uri=ONCOLOGY_BRCA.primaryTumor__tumor_stage, domain=None, range=Optional[Union[dict, Staging]])
+
+slots.staging__ajcc_stage = Slot(uri=ONCOLOGY_BRCA.ajcc_stage, name="staging__ajcc_stage", curie=ONCOLOGY_BRCA.curie('ajcc_stage'),
+                   model_uri=ONCOLOGY_BRCA.staging__ajcc_stage, domain=None, range=Optional[Union[str, "AJCCStageEnum"]])
+
+slots.staging__ajcc_version = Slot(uri=ONCOLOGY_BRCA.ajcc_version, name="staging__ajcc_version", curie=ONCOLOGY_BRCA.curie('ajcc_version'),
+                   model_uri=ONCOLOGY_BRCA.staging__ajcc_version, domain=None, range=Optional[Union[str, "AJCCEditionEnum"]])
+
+slots.staging__pathologic_t_stage = Slot(uri=ONCOLOGY_BRCA.pathologic_t_stage, name="staging__pathologic_t_stage", curie=ONCOLOGY_BRCA.curie('pathologic_t_stage'),
+                   model_uri=ONCOLOGY_BRCA.staging__pathologic_t_stage, domain=None, range=Optional[Union[str, "PathologicTStageEnum"]])
+
+slots.staging__pathologic_n_stage = Slot(uri=ONCOLOGY_BRCA.pathologic_n_stage, name="staging__pathologic_n_stage", curie=ONCOLOGY_BRCA.curie('pathologic_n_stage'),
+                   model_uri=ONCOLOGY_BRCA.staging__pathologic_n_stage, domain=None, range=Optional[Union[str, "PathologicNStageEnum"]])
+
+slots.staging__pathologic_m_stage = Slot(uri=ONCOLOGY_BRCA.pathologic_m_stage, name="staging__pathologic_m_stage", curie=ONCOLOGY_BRCA.curie('pathologic_m_stage'),
+                   model_uri=ONCOLOGY_BRCA.staging__pathologic_m_stage, domain=None, range=Optional[Union[str, "PathologicMStageEnum"]])
