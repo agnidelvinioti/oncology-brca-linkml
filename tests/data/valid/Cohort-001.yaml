@@ -1,0 +1,12 @@
+patients:
+  - id: TCGA-3C-AALI
+    age_at_diagnosis: 45
+    sex: female
+    race: white
+    ethnicity: not_hispanic_or_latino
+  - id: TCGA-3C-AAAU
+    age_at_diagnosis: 63
+    sex: male
+    race: asian
+    ethnicity: hispanic_or_latino
+

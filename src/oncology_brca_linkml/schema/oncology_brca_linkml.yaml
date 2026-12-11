@@ -8,15 +8,92 @@ prefixes:
   oncology_brca: https://w3id.org/agnidelvinioti/oncology-brca/
   NCIT: http://purl.obolibrary.org/obo/NCIT_
   MONDO: http://purl.obolibrary.org/obo/MONDO_
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  obo: http://purl.obolibrary.org/obo/
+  omop: https://ohdsi.github.io/CommonDataModel/cdm55.html#
 default_prefix: oncology_brca
 default_range: string
 imports:
   - linkml:types
 
 classes:
+  Cohort:
+    tree_root: true
+    description: A collection of patients in a study.
+    attributes:
+      patients:
+        description: The patients in the cohort.
+        range: Patient
+        multivalued: true
+        inlined_as_list: true
+
   Patient:
     description: A person with breast cancer in the TCGA BRCA cohort.
     attributes:
       id:
         identifier: true
+        pattern: "^TCGA-[A-Z0-9]{2}-[A-Z0-9]{4}$"
         description: TCGA patient barcode, e.g. TCGA-3C-AALI.
+        exact_mappings:
+          - OMOP:person_source_value
+      age_at_diagnosis:
+        range: integer
+        description: Age of the patient at diagnosis.
+        minimum_value: 0
+        maximum_value: 120
+      sex:
+        range: SexEnum
+        description: Sex of the patient.
+        slot_uri: NCIT:C28421
+        close_mappings:
+          - omop:gender_concept_id
+      ethnicity:
+        range: EthnicityEnum
+        description: Ethnicity of the patient.
+        slot_uri: NCIT:C93563
+        exact_mappings:
+          - omop:ethnicity_concept_id
+      race:
+        range: RaceEnum
+        description: Race of the patient.
+        slot_uri: NCIT:C17049
+        exact_mappings:
+          - omop:race_concept_id
+    exact_mappings:
+      - omop:person 
+
+enums:
+  SexEnum:
+    permissible_values:
+      male: 
+        description: Male
+        meaning: NCIT:C20197
+      female:
+        description: Female
+        meaning: NCIT:C16576
+
+  RaceEnum:
+    permissible_values:
+      white:
+        description: White
+        meaning: NCIT:C41261
+      black_or_african_american:
+        description: Black or African American
+        meaning: NCIT:C16352
+      asian:
+        description: Asian
+        meaning: NCIT:C41260
+      american_indian_or_alaska_native:
+        description: American Indian or Alaska Native
+        meaning: NCIT:C41259
+
+  EthnicityEnum:
+    permissible_values:
+      hispanic_or_latino:
+        description: Hispanic or Latino  
+        meaning: NCIT:C17459
+      not_hispanic_or_latino:
+        description: Not Hispanic or Latino
+        meaning: NCIT:C41222
+
+  
