@@ -1,0 +1,11 @@
+# Invalid: negative overall survival time
+id: TCGA-3C-AAAU
+age_at_diagnosis: 55
+sex: female
+race: white
+ethnicity: not_hispanic_or_latino
+outcome:
+  os_status: alive
+  os_months: -1
+  dfs_status: recurrence_or_progression
+  dfs_months: 59.44
