@@ -115,8 +115,9 @@ class Patient(YAMLRoot):
     sex: Optional[Union[str, "SexEnum"]] = None
     ethnicity: Optional[Union[str, "EthnicityEnum"]] = None
     race: Optional[Union[str, "RaceEnum"]] = None
-    diagnosis: Optional[Union[dict, "PrimaryTumor"]] = None
+    primary_tumor: Optional[Union[dict, "PrimaryTumor"]] = None
     outcome: Optional[Union[dict, "Outcome"]] = None
+    prior_malignancy: Optional[Union[str, "YesNoEnum"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -136,11 +137,14 @@ class Patient(YAMLRoot):
         if self.race is not None and not isinstance(self.race, RaceEnum):
             self.race = RaceEnum(self.race)
 
-        if self.diagnosis is not None and not isinstance(self.diagnosis, PrimaryTumor):
-            self.diagnosis = PrimaryTumor(**as_dict(self.diagnosis))
+        if self.primary_tumor is not None and not isinstance(self.primary_tumor, PrimaryTumor):
+            self.primary_tumor = PrimaryTumor(**as_dict(self.primary_tumor))
 
         if self.outcome is not None and not isinstance(self.outcome, Outcome):
             self.outcome = Outcome(**as_dict(self.outcome))
+
+        if self.prior_malignancy is not None and not isinstance(self.prior_malignancy, YesNoEnum):
+            self.prior_malignancy = YesNoEnum(self.prior_malignancy)
 
         super().__post_init__(**kwargs)
 
@@ -162,6 +166,8 @@ class PrimaryTumor(YAMLRoot):
     icdo3_histology: Optional[str] = None
     pam50_subtype: Optional[Union[str, "CancerSubTypeEnum"]] = None
     tumor_stage: Optional[Union[dict, "Staging"]] = None
+    diagnosis: Optional[Union[str, "DiagnosisEnum"]] = None
+    treatment: Optional[Union[dict, "Treatment"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self.icd10_code is not None and not isinstance(self.icd10_code, str):
@@ -178,6 +184,9 @@ class PrimaryTumor(YAMLRoot):
 
         if self.tumor_stage is not None and not isinstance(self.tumor_stage, Staging):
             self.tumor_stage = Staging(**as_dict(self.tumor_stage))
+
+        if self.treatment is not None and not isinstance(self.treatment, Treatment):
+            self.treatment = Treatment(**as_dict(self.treatment))
 
         super().__post_init__(**kwargs)
 
@@ -235,6 +244,7 @@ class Outcome(YAMLRoot):
     os_months: Optional[float] = None
     dfs_status: Optional[Union[str, "DfsEnum"]] = None
     dfs_months: Optional[float] = None
+    cancer_status: Optional[Union[str, "CancerStatusEnum"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self.os_status is not None and not isinstance(self.os_status, OsEnum):
@@ -248,6 +258,34 @@ class Outcome(YAMLRoot):
 
         if self.dfs_months is not None and not isinstance(self.dfs_months, float):
             self.dfs_months = float(self.dfs_months)
+
+        if self.cancer_status is not None and not isinstance(self.cancer_status, CancerStatusEnum):
+            self.cancer_status = CancerStatusEnum(self.cancer_status)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class Treatment(YAMLRoot):
+    """
+    The treatment information for a breast cancer diagnosis.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = ONCOLOGY_BRCA["Treatment"]
+    class_class_curie: ClassVar[str] = "oncology_brca:Treatment"
+    class_name: ClassVar[str] = "Treatment"
+    class_model_uri: ClassVar[URIRef] = ONCOLOGY_BRCA.Treatment
+
+    radiation_therapy: Optional[Union[str, "YesNoEnum"]] = None
+    neoadjuvant_therapy: Optional[Union[str, "YesNoEnum"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.radiation_therapy is not None and not isinstance(self.radiation_therapy, YesNoEnum):
+            self.radiation_therapy = YesNoEnum(self.radiation_therapy)
+
+        if self.neoadjuvant_therapy is not None and not isinstance(self.neoadjuvant_therapy, YesNoEnum):
+            self.neoadjuvant_therapy = YesNoEnum(self.neoadjuvant_therapy)
 
         super().__post_init__(**kwargs)
 
@@ -628,6 +666,48 @@ class DfsEnum(EnumDefinitionImpl):
         description="Disease-free survival status of the patient.",
     )
 
+class DiagnosisEnum(EnumDefinitionImpl):
+
+    _defn = EnumDefinition(
+        name="DiagnosisEnum",
+    )
+
+class YesNoEnum(EnumDefinitionImpl):
+    """
+    A binary value Yes/No.
+    """
+    yes = PermissibleValue(
+        text="yes",
+        description="Yes",
+        meaning=NCIT["C49488"])
+    no = PermissibleValue(
+        text="no",
+        description="No",
+        meaning=NCIT["C49487"])
+
+    _defn = EnumDefinition(
+        name="YesNoEnum",
+        description="A binary value Yes/No.",
+    )
+
+class CancerStatusEnum(EnumDefinitionImpl):
+    """
+    The cancer status of the patient.
+    """
+    tumor_free = PermissibleValue(
+        text="tumor_free",
+        description="Tumor free",
+        meaning=NCIT["C156848"])
+    with_tumor = PermissibleValue(
+        text="with_tumor",
+        description="With tumor",
+        meaning=NCIT["C156849"])
+
+    _defn = EnumDefinition(
+        name="CancerStatusEnum",
+        description="The cancer status of the patient.",
+    )
+
 # Slots
 class slots:
     pass
@@ -651,11 +731,14 @@ slots.patient__ethnicity = Slot(uri=NCIT.C93563, name="patient__ethnicity", curi
 slots.patient__race = Slot(uri=NCIT.C17049, name="patient__race", curie=NCIT.curie('C17049'),
                    model_uri=ONCOLOGY_BRCA.patient__race, domain=None, range=Optional[Union[str, "RaceEnum"]])
 
-slots.patient__diagnosis = Slot(uri=ONCOLOGY_BRCA.diagnosis, name="patient__diagnosis", curie=ONCOLOGY_BRCA.curie('diagnosis'),
-                   model_uri=ONCOLOGY_BRCA.patient__diagnosis, domain=None, range=Optional[Union[dict, PrimaryTumor]])
+slots.patient__primary_tumor = Slot(uri=ONCOLOGY_BRCA.primary_tumor, name="patient__primary_tumor", curie=ONCOLOGY_BRCA.curie('primary_tumor'),
+                   model_uri=ONCOLOGY_BRCA.patient__primary_tumor, domain=None, range=Optional[Union[dict, PrimaryTumor]])
 
 slots.patient__outcome = Slot(uri=ONCOLOGY_BRCA.outcome, name="patient__outcome", curie=ONCOLOGY_BRCA.curie('outcome'),
                    model_uri=ONCOLOGY_BRCA.patient__outcome, domain=None, range=Optional[Union[dict, Outcome]])
+
+slots.patient__prior_malignancy = Slot(uri=NCIT.C18849, name="patient__prior_malignancy", curie=NCIT.curie('C18849'),
+                   model_uri=ONCOLOGY_BRCA.patient__prior_malignancy, domain=None, range=Optional[Union[str, "YesNoEnum"]])
 
 slots.primaryTumor__icd10_code = Slot(uri=ONCOLOGY_BRCA.icd10_code, name="primaryTumor__icd10_code", curie=ONCOLOGY_BRCA.curie('icd10_code'),
                    model_uri=ONCOLOGY_BRCA.primaryTumor__icd10_code, domain=None, range=Optional[str],
@@ -674,6 +757,12 @@ slots.primaryTumor__pam50_subtype = Slot(uri=ONCOLOGY_BRCA.pam50_subtype, name="
 
 slots.primaryTumor__tumor_stage = Slot(uri=ONCOLOGY_BRCA.tumor_stage, name="primaryTumor__tumor_stage", curie=ONCOLOGY_BRCA.curie('tumor_stage'),
                    model_uri=ONCOLOGY_BRCA.primaryTumor__tumor_stage, domain=None, range=Optional[Union[dict, Staging]])
+
+slots.primaryTumor__diagnosis = Slot(uri=ONCOLOGY_BRCA.diagnosis, name="primaryTumor__diagnosis", curie=ONCOLOGY_BRCA.curie('diagnosis'),
+                   model_uri=ONCOLOGY_BRCA.primaryTumor__diagnosis, domain=None, range=Optional[Union[str, "DiagnosisEnum"]])
+
+slots.primaryTumor__treatment = Slot(uri=ONCOLOGY_BRCA.treatment, name="primaryTumor__treatment", curie=ONCOLOGY_BRCA.curie('treatment'),
+                   model_uri=ONCOLOGY_BRCA.primaryTumor__treatment, domain=None, range=Optional[Union[dict, Treatment]])
 
 slots.staging__ajcc_stage = Slot(uri=ONCOLOGY_BRCA.ajcc_stage, name="staging__ajcc_stage", curie=ONCOLOGY_BRCA.curie('ajcc_stage'),
                    model_uri=ONCOLOGY_BRCA.staging__ajcc_stage, domain=None, range=Optional[Union[str, "AJCCStageEnum"]])
@@ -701,3 +790,12 @@ slots.outcome__dfs_status = Slot(uri=ONCOLOGY_BRCA.dfs_status, name="outcome__df
 
 slots.outcome__dfs_months = Slot(uri=NCIT.C17751, name="outcome__dfs_months", curie=NCIT.curie('C17751'),
                    model_uri=ONCOLOGY_BRCA.outcome__dfs_months, domain=None, range=Optional[float])
+
+slots.outcome__cancer_status = Slot(uri=ONCOLOGY_BRCA.cancer_status, name="outcome__cancer_status", curie=ONCOLOGY_BRCA.curie('cancer_status'),
+                   model_uri=ONCOLOGY_BRCA.outcome__cancer_status, domain=None, range=Optional[Union[str, "CancerStatusEnum"]])
+
+slots.treatment__radiation_therapy = Slot(uri=NCIT.C15313, name="treatment__radiation_therapy", curie=NCIT.curie('C15313'),
+                   model_uri=ONCOLOGY_BRCA.treatment__radiation_therapy, domain=None, range=Optional[Union[str, "YesNoEnum"]])
+
+slots.treatment__neoadjuvant_therapy = Slot(uri=NCIT.C15665, name="treatment__neoadjuvant_therapy", curie=NCIT.curie('C15665'),
+                   model_uri=ONCOLOGY_BRCA.treatment__neoadjuvant_therapy, domain=None, range=Optional[Union[str, "YesNoEnum"]])

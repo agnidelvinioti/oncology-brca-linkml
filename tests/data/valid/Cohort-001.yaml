@@ -1,22 +1,55 @@
+# Valid: two real patients. TCGA-3C-AAAU covers the not-assessed values
+# (STAGE X, TX, NX, MX), recurrence and "with tumor".
 patients:
   - id: TCGA-3C-AALI
-    age_at_diagnosis: 45
+    age_at_diagnosis: 50
+    sex: female
+    race: black_or_african_american
+    ethnicity: not_hispanic_or_latino
+    prior_malignancy: "no"
+    primary_tumor:
+      icd10_code: C50.9
+      icdo3_site: C50.9
+      icdo3_histology: 8500/3
+      pam50_subtype: her2_enriched
+      tumor_stage:
+        ajcc_stage: stage_iib
+        ajcc_version: ajcc_6th
+        pathologic_t_stage: t2
+        pathologic_n_stage: n1a
+        pathologic_m_stage: m0
+      treatment:
+        radiation_therapy: "yes"
+        neoadjuvant_therapy: "no"
+    outcome:
+      os_status: alive
+      os_months: 131.67
+      dfs_status: disease_free
+      dfs_months: 131.67
+      cancer_status: tumor_free
+  - id: TCGA-3C-AAAU
+    age_at_diagnosis: 55
     sex: female
     race: white
     ethnicity: not_hispanic_or_latino
-    diagnosis:
+    prior_malignancy: "no"
+    primary_tumor:
       icd10_code: C50.9
       icdo3_site: C50.9
-      icdo3_histology: 8500/3
+      icdo3_histology: 8520/3
       pam50_subtype: luminal_a
-  - id: TCGA-3C-AAAU
-    age_at_diagnosis: 63
-    sex: male
-    race: asian
-    ethnicity: hispanic_or_latino
-    diagnosis:
-      icd10_code: C50.9
-      icdo3_site: C50.9
-      icdo3_histology: 8500/3
-      pam50_subtype: luminal_b
-
+      tumor_stage:
+        ajcc_stage: stage_x
+        ajcc_version: ajcc_6th
+        pathologic_t_stage: tx
+        pathologic_n_stage: nx
+        pathologic_m_stage: mx
+      treatment:
+        radiation_therapy: "no"
+        neoadjuvant_therapy: "no"
+    outcome:
+      os_status: alive
+      os_months: 133.05
+      dfs_status: recurrence_or_progression
+      dfs_months: 59.44
+      cancer_status: with_tumor

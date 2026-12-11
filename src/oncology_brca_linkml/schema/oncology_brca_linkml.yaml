@@ -34,37 +34,55 @@ classes:
         identifier: true
         pattern: "^TCGA-[A-Z0-9]{2}-[A-Z0-9]{4}$"
         description: TCGA patient barcode, e.g. TCGA-3C-AALI.
+        examples:
+          - value: "TCGA-3C-AALI"
         exact_mappings:
           - omop:person_source_value
       age_at_diagnosis:
         range: integer
         description: Age of the patient at diagnosis.
+        examples:
+          - value: "50"
         minimum_value: 0
         maximum_value: 120
       sex:
         range: SexEnum
         description: Sex of the patient.
+        examples:
+          - value: "female"
         slot_uri: NCIT:C28421
         close_mappings:
           - omop:gender_concept_id
       ethnicity:
         range: EthnicityEnum
         description: Ethnicity of the patient.
+        examples:
+          - value: "not_hispanic_or_latino"
         slot_uri: NCIT:C93563
         exact_mappings:
           - omop:ethnicity_concept_id
       race:
         range: RaceEnum
         description: Race of the patient.
+        examples:
+          - value: "black_or_african_american"
         slot_uri: NCIT:C17049
         exact_mappings:
           - omop:race_concept_id
-      diagnosis:
+      primary_tumor:
         range: PrimaryTumor
         description:  The primary tumor diagnosis information for the patient.
       outcome:
         range: Outcome
         description: The outcome information for the patient.
+      prior_malignancy:
+        range: YesNoEnum
+        description: Whether the patient had a prior malignancy or not.
+        examples:
+          - value: "no"
+        slot_uri: NCIT:C18849
+        related_mappings:
+          - omop:observation
     exact_mappings:
       - omop:person 
 
@@ -74,28 +92,45 @@ classes:
       icd10_code:
         range: string
         pattern: "^[A-Z][0-9]{2}(\\.[0-9])?$"
-        description: The ICD-10 code for the diagnosis, e.g. C50.9.
+        description: The ICD-10 code for the diagnosis.
+        examples:
+          - value: "C50.9"
         close_mappings:
           - omop:condition_source_value
       icdo3_site:
         range: string
         pattern: "^[A-Z][0-9]{2}(\\.[0-9])?$"
-        description: The ICD-O-3 site, e.g. C50.9.
+        description: The ICD-O-3 site.
+        examples:
+          - value: "C50.9"
       icdo3_histology:
         range: string
         pattern: "^[0-9]{4}/[0-9]$" 
-        description: The ICD-O-3 histology code for the diagnosis, e.g. 8500/3.
+        description: The ICD-O-3 histology code for the diagnosis.
+        examples:
+          - value: "8500/3"
       pam50_subtype:
         range: CancerSubTypeEnum
-        description: The PAM50 molecular subtype of the tumor, e.g. Luminal A.
+        description: The PAM50 molecular subtype of the tumor.
+        examples:
+          - value: "her2_enriched"
         related_mappings: 
           - omop:measurement
       tumor_stage:
         range:  Staging
-        description: The tumor stage at diagnosis, e.g. Stage II.
+        description: The tumor stage at diagnosis.
         related_mappings:
           - omop:measurement.measurement_event_id
-
+      diagnosis:
+        range: DiagnosisEnum
+        description: The primary diagnosis of the patient.
+        examples:
+          - value: "MONDO:0004953"
+        exact_mappings:
+          - omop:condition_concept_id
+      treatment:
+        range: Treatment
+        description: The treatment information for the patient.
     close_mappings:
       - omop:condition_occurrence
 
@@ -104,25 +139,35 @@ classes:
     attributes:
       ajcc_stage:
         range: AJCCStageEnum
-        description: The AJCC stage of the tumor at diagnosis, e.g. Stage II.
+        description: The AJCC stage of the tumor at diagnosis.
+        examples:
+          - value: "stage_iib"
         related_mappings:
           - omop:measurement.measurement_concept_id
       ajcc_version:
         range: AJCCEditionEnum
         description: The version of the AJCC staging system used.
+        examples:
+          - value: "ajcc_6th"
       pathologic_t_stage: 
         range: PathologicTStageEnum
-        description: The pathologic T stage of the tumor at diagnosis, e.g. T1.
+        description: The pathologic T stage of the tumor at diagnosis.
+        examples:
+          - value: "t2"
         related_mappings:
           - omop:measurement.measurement_concept_id      
       pathologic_n_stage:
         range: PathologicNStageEnum        
-        description: The pathologic N stage of the tumor at diagnosis, e.g. N0.
+        description: The pathologic N stage of the tumor at diagnosis.
+        examples:
+          - value: "n1a"
         related_mappings:
           - omop:measurement.measurement_concept_id
       pathologic_m_stage:
         range: PathologicMStageEnum
-        description: The pathologic M stage of the tumor at diagnosis, e.g. M0.
+        description: The pathologic M stage of the tumor at diagnosis.
+        examples:
+          - value: "m0"
         related_mappings:
           - omop:measurement.measurement_concept_id
     related_mappings:
@@ -134,27 +179,66 @@ classes:
       os_status:
         range: OsEnum
         description: The patient is still alive or deceased.
+        examples:
+          - value: "alive"
         slot_uri: NCIT:C25717
         related_mappings:
           - omop:death
       os_months:
         range: float
         description: The overall survival time for the patient in months.
+        examples:
+          - value: "131.67"
         minimum_value: 0
         slot_uri: NCIT:C125201
       dfs_status:
         range: DfsEnum
         description: The patient is still disease-free or has had a recurrence. 
+        examples:
+          - value: "disease_free"
         related_mappings:
           - omop:condition_occurrence
           - omop:episode
       dfs_months:
         range: float 
         description: The disease-free survival time for the patient in months.
+        examples:
+          - value: "131.67"
         minimum_value: 0       
         slot_uri: NCIT:C17751
+      cancer_status:
+        range: CancerStatusEnum
+        description: The patient is tumor free or with tumor.
+        examples:
+          - value: "tumor_free"
+        related_mappings:
+          - omop:observation
     related_mappings:
       - omop:death
+
+  Treatment:
+    description: The treatment information for a breast cancer diagnosis.
+    attributes:
+      radiation_therapy:
+        range: YesNoEnum
+        description: Whether the patient had radiation therapy or not.
+        examples:
+          - value: "yes"
+        related_mappings:
+          - omop:procedure_occurrence
+        slot_uri: NCIT:C15313
+      neoadjuvant_therapy:
+        range: YesNoEnum
+        description: Whether the patient had neoadjuvant therapy or not.
+        examples:
+          - value: "no"
+        related_mappings:
+          - omop:drug_exposure
+          - omop:procedure_occurrence
+        slot_uri: NCIT:C15665
+    related_mappings:
+      - omop:drug_exposure
+      - omop:episode
 enums:
 
   SexEnum:
@@ -317,3 +401,33 @@ enums:
       recurrence_or_progression:
         description: Recurrence or progression
         close_mappings: [NCIT:C38155, NCIT:C17747]
+
+  DiagnosisEnum:
+    description: The primary diagnosis of the patient.
+    reachable_from:
+          source_ontology: obo:mondo
+          source_nodes:
+            - MONDO:0006256
+          is_direct: false
+          relationship_types:
+            - rdfs:subClassOf
+
+  YesNoEnum:
+    description: A binary value Yes/No.
+    permissible_values:
+      "yes":
+        description: "Yes"
+        meaning:  NCIT:C49488
+      "no":
+        description: "No"
+        meaning: NCIT:C49487
+
+  CancerStatusEnum:
+    description: The cancer status of the patient.    
+    permissible_values:
+      tumor_free:
+        description: Tumor free
+        meaning: NCIT:C156848
+      with_tumor:
+        description: With tumor
+        meaning: NCIT:C156849

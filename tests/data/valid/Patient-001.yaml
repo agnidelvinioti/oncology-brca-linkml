@@ -1,23 +1,28 @@
-# Example data object
+# Valid: TCGA-3C-AALI, full record (real values from the TCGA CSV)
 id: TCGA-3C-AALI
-age_at_diagnosis: 45
+age_at_diagnosis: 50
 sex: female
-race: white
+race: black_or_african_american
 ethnicity: not_hispanic_or_latino
-diagnosis:
+prior_malignancy: "no"
+primary_tumor:
   icd10_code: C50.9
   icdo3_site: C50.9
   icdo3_histology: 8500/3
-  pam50_subtype: luminal_a
+  diagnosis: MONDO:0004953
+  pam50_subtype: her2_enriched
   tumor_stage:
-    ajcc_stage: stage_ii
-    ajcc_version: ajcc_7th
+    ajcc_stage: stage_iib
+    ajcc_version: ajcc_6th
     pathologic_t_stage: t2
-    pathologic_n_stage: n0
+    pathologic_n_stage: n1a
     pathologic_m_stage: m0
-
+  treatment:
+    radiation_therapy: "yes"
+    neoadjuvant_therapy: "no"
 outcome:
   os_status: alive
   os_months: 131.67
   dfs_status: disease_free
   dfs_months: 131.67
+  cancer_status: tumor_free
