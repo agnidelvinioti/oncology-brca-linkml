@@ -29,6 +29,10 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/CancerStatusEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/CancerSubTypeEnum/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -58,6 +62,10 @@
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/DfsEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/DiagnosisEnum/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -149,11 +157,19 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Treatment/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Uri/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Uriorcurie/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/YesNoEnum/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -166,6 +182,10 @@
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/ajcc_version/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/cancer_status/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -198,6 +218,10 @@
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/id/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/neoadjuvant_therapy/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -237,11 +261,27 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/primary_tumor/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/prior_malignancy/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/race/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/radiation_therapy/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/sex/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/treatment/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>

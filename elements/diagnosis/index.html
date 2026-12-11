@@ -404,6 +404,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -475,7 +486,7 @@
 
 
 <h1 id="slot-diagnosis">Slot: diagnosis</h1>
-<p><em>The primary tumor diagnosis information for the patient.</em></p>
+<p><em>The primary diagnosis of the patient.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/agnidelvinioti/oncology-brca/diagnosis">oncology_brca:diagnosis</a></p>
 <!-- no inheritance hierarchy -->
@@ -490,8 +501,8 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../Patient/">Patient</a></td>
-<td>A person with breast cancer in the TCGA BRCA cohort</td>
+<td><a href="../PrimaryTumor/">PrimaryTumor</a></td>
+<td>A diagnosis of breast cancer for a patient in the TCGA BRCA cohort</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -508,11 +519,11 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../PrimaryTumor/">PrimaryTumor</a></td>
+<td><a href="../DiagnosisEnum/">DiagnosisEnum</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Patient/">Patient</a></td>
+<td><a href="../PrimaryTumor/">PrimaryTumor</a></td>
 </tr>
 <tr>
 <td>### Slot Characteristics</td>
@@ -530,7 +541,20 @@
 <tbody>
 <tr>
 <td>Owner</td>
-<td><a href="../Patient/">Patient</a></td>
+<td><a href="../PrimaryTumor/">PrimaryTumor</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MONDO:0004953</td>
 </tr>
 </tbody>
 </table>
@@ -556,18 +580,26 @@
 <td>native</td>
 <td>oncology_brca:diagnosis</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>omop:condition_concept_id</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">diagnosis</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The primary tumor diagnosis information for the patient.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The primary diagnosis of the patient.</span>
+<span class="nt">examples</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MONDO:0004953</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/agnidelvinioti/oncology-brca</span>
+<span class="nt">exact_mappings</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">omop:condition_concept_id</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Patient</span>
+<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PrimaryTumor</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Patient</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PrimaryTumor</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PrimaryTumor</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DiagnosisEnum</span>
 </code></pre></div>
 </details>
 </div>

@@ -578,6 +578,10 @@
 <td><a href="Staging/">Staging</a></td>
 <td>The staging information for a breast cancer diagnosis</td>
 </tr>
+<tr>
+<td><a href="Treatment/">Treatment</a></td>
+<td>The treatment information for a breast cancer diagnosis</td>
+</tr>
 </tbody>
 </table>
 <h2 id="slots">Slots</h2>
@@ -595,11 +599,15 @@
 </tr>
 <tr>
 <td><a href="ajcc_stage/">ajcc_stage</a></td>
-<td>The AJCC stage of the tumor at diagnosis, e</td>
+<td>The AJCC stage of the tumor at diagnosis</td>
 </tr>
 <tr>
 <td><a href="ajcc_version/">ajcc_version</a></td>
 <td>The version of the AJCC staging system used</td>
+</tr>
+<tr>
+<td><a href="cancer_status/">cancer_status</a></td>
+<td>The patient is tumor free or with tumor</td>
 </tr>
 <tr>
 <td><a href="dfs_months/">dfs_months</a></td>
@@ -611,7 +619,7 @@
 </tr>
 <tr>
 <td><a href="diagnosis/">diagnosis</a></td>
-<td>The primary tumor diagnosis information for the patient</td>
+<td>The primary diagnosis of the patient</td>
 </tr>
 <tr>
 <td><a href="ethnicity/">ethnicity</a></td>
@@ -619,19 +627,23 @@
 </tr>
 <tr>
 <td><a href="icd10_code/">icd10_code</a></td>
-<td>The ICD-10 code for the diagnosis, e</td>
+<td>The ICD-10 code for the diagnosis</td>
 </tr>
 <tr>
 <td><a href="icdo3_histology/">icdo3_histology</a></td>
-<td>The ICD-O-3 histology code for the diagnosis, e</td>
+<td>The ICD-O-3 histology code for the diagnosis</td>
 </tr>
 <tr>
 <td><a href="icdo3_site/">icdo3_site</a></td>
-<td>The ICD-O-3 site, e</td>
+<td>The ICD-O-3 site</td>
 </tr>
 <tr>
 <td><a href="id/">id</a></td>
 <td>TCGA patient barcode, e</td>
+</tr>
+<tr>
+<td><a href="neoadjuvant_therapy/">neoadjuvant_therapy</a></td>
+<td>Whether the patient had neoadjuvant therapy or not</td>
 </tr>
 <tr>
 <td><a href="os_months/">os_months</a></td>
@@ -647,35 +659,51 @@
 </tr>
 <tr>
 <td><a href="pam50_subtype/">pam50_subtype</a></td>
-<td>The PAM50 molecular subtype of the tumor, e</td>
+<td>The PAM50 molecular subtype of the tumor</td>
 </tr>
 <tr>
 <td><a href="pathologic_m_stage/">pathologic_m_stage</a></td>
-<td>The pathologic M stage of the tumor at diagnosis, e</td>
+<td>The pathologic M stage of the tumor at diagnosis</td>
 </tr>
 <tr>
 <td><a href="pathologic_n_stage/">pathologic_n_stage</a></td>
-<td>The pathologic N stage of the tumor at diagnosis, e</td>
+<td>The pathologic N stage of the tumor at diagnosis</td>
 </tr>
 <tr>
 <td><a href="pathologic_t_stage/">pathologic_t_stage</a></td>
-<td>The pathologic T stage of the tumor at diagnosis, e</td>
+<td>The pathologic T stage of the tumor at diagnosis</td>
 </tr>
 <tr>
 <td><a href="patients/">patients</a></td>
 <td>The patients in the cohort</td>
 </tr>
 <tr>
+<td><a href="primary_tumor/">primary_tumor</a></td>
+<td>The primary tumor diagnosis information for the patient</td>
+</tr>
+<tr>
+<td><a href="prior_malignancy/">prior_malignancy</a></td>
+<td>Whether the patient had a prior malignancy or not</td>
+</tr>
+<tr>
 <td><a href="race/">race</a></td>
 <td>Race of the patient</td>
+</tr>
+<tr>
+<td><a href="radiation_therapy/">radiation_therapy</a></td>
+<td>Whether the patient had radiation therapy or not</td>
 </tr>
 <tr>
 <td><a href="sex/">sex</a></td>
 <td>Sex of the patient</td>
 </tr>
 <tr>
+<td><a href="treatment/">treatment</a></td>
+<td>The treatment information for the patient</td>
+</tr>
+<tr>
 <td><a href="tumor_stage/">tumor_stage</a></td>
-<td>The tumor stage at diagnosis, e</td>
+<td>The tumor stage at diagnosis</td>
 </tr>
 </tbody>
 </table>
@@ -697,12 +725,20 @@
 <td>AJCC overall stage groups</td>
 </tr>
 <tr>
+<td><a href="CancerStatusEnum/">CancerStatusEnum</a></td>
+<td>The cancer status of the patient</td>
+</tr>
+<tr>
 <td><a href="CancerSubTypeEnum/">CancerSubTypeEnum</a></td>
 <td>PAM50 intrinsic subtypes</td>
 </tr>
 <tr>
 <td><a href="DfsEnum/">DfsEnum</a></td>
 <td>Disease-free survival status of the patient</td>
+</tr>
+<tr>
+<td><a href="DiagnosisEnum/">DiagnosisEnum</a></td>
+<td>The primary diagnosis of the patient</td>
 </tr>
 <tr>
 <td><a href="EthnicityEnum/">EthnicityEnum</a></td>
@@ -731,6 +767,10 @@
 <tr>
 <td><a href="SexEnum/">SexEnum</a></td>
 <td>Sex of the patient</td>
+</tr>
+<tr>
+<td><a href="YesNoEnum/">YesNoEnum</a></td>
+<td>A binary value Yes/No</td>
 </tr>
 </tbody>
 </table>
