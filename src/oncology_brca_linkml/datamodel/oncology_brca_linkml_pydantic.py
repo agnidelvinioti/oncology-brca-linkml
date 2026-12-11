@@ -76,12 +76,12 @@ linkml_meta = LinkMLMeta({'default_prefix': 'oncology_brca',
                             'prefix_reference': 'http://purl.obolibrary.org/obo/MONDO_'},
                   'NCIT': {'prefix_prefix': 'NCIT',
                            'prefix_reference': 'http://purl.obolibrary.org/obo/NCIT_'},
-                  'OMOP': {'prefix_prefix': 'OMOP',
-                           'prefix_reference': 'https://ohdsi.github.io/CommonDataModel/cdm55.html#'},
                   'linkml': {'prefix_prefix': 'linkml',
                              'prefix_reference': 'https://w3id.org/linkml/'},
                   'obo': {'prefix_prefix': 'obo',
                           'prefix_reference': 'http://purl.obolibrary.org/obo/'},
+                  'omop': {'prefix_prefix': 'omop',
+                           'prefix_reference': 'https://ohdsi.github.io/CommonDataModel/cdm55.html#'},
                   'oncology_brca': {'prefix_prefix': 'oncology_brca',
                                     'prefix_reference': 'https://w3id.org/agnidelvinioti/oncology-brca/'},
                   'rdfs': {'prefix_prefix': 'rdfs',
@@ -145,19 +145,19 @@ class Patient(ConfiguredBaseModel):
     """
     A person with breast cancer in the TCGA BRCA cohort.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['OMOP:person'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['omop:person'],
          'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca'})
 
     id: str = Field(default=..., description="""TCGA patient barcode, e.g. TCGA-3C-AALI.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient'], 'exact_mappings': ['OMOP:person_source_value']} })
     age_at_diagnosis: Optional[int] = Field(default=None, description="""Age of the patient at diagnosis.""", ge=0, le=120, json_schema_extra = { "linkml_meta": {'domain_of': ['Patient']} })
-    sex: Optional[SexEnum] = Field(default=None, description="""Sex of the patient.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['OMOP:gender_concept_id'],
+    sex: Optional[SexEnum] = Field(default=None, description="""Sex of the patient.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['omop:gender_concept_id'],
          'domain_of': ['Patient'],
          'slot_uri': 'NCIT:C28421'} })
     ethnicity: Optional[EthnicityEnum] = Field(default=None, description="""Ethnicity of the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient'],
-         'exact_mappings': ['OMOP:ethnicity_concept_id'],
+         'exact_mappings': ['omop:ethnicity_concept_id'],
          'slot_uri': 'NCIT:C93563'} })
     race: Optional[RaceEnum] = Field(default=None, description="""Race of the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Patient'],
-         'exact_mappings': ['OMOP:race_concept_id'],
+         'exact_mappings': ['omop:race_concept_id'],
          'slot_uri': 'NCIT:C17049'} })
 
     @field_validator('id')

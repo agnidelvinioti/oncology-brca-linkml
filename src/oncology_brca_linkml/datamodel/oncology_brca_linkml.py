@@ -66,6 +66,7 @@ NCIT = CurieNamespace('NCIT', 'http://purl.obolibrary.org/obo/NCIT_')
 OMOP = CurieNamespace('OMOP', 'https://ohdsi.github.io/CommonDataModel/cdm55.html#')
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
 OBO = CurieNamespace('obo', 'http://purl.obolibrary.org/obo/')
+OMOP = CurieNamespace('omop', 'https://ohdsi.github.io/CommonDataModel/cdm55.html#')
 ONCOLOGY_BRCA = CurieNamespace('oncology_brca', 'https://w3id.org/agnidelvinioti/oncology-brca/')
 RDFS = CurieNamespace('rdfs', 'http://www.w3.org/2000/01/rdf-schema#')
 DEFAULT_ = ONCOLOGY_BRCA

@@ -10,7 +10,7 @@ prefixes:
   MONDO: http://purl.obolibrary.org/obo/MONDO_
   rdfs: http://www.w3.org/2000/01/rdf-schema#
   obo: http://purl.obolibrary.org/obo/
-  OMOP: https://ohdsi.github.io/CommonDataModel/cdm55.html#
+  omop: https://ohdsi.github.io/CommonDataModel/cdm55.html#
 default_prefix: oncology_brca
 default_range: string
 imports:
@@ -46,21 +46,21 @@ classes:
         description: Sex of the patient.
         slot_uri: NCIT:C28421
         close_mappings:
-          - OMOP:gender_concept_id
+          - omop:gender_concept_id
       ethnicity:
         range: EthnicityEnum
         description: Ethnicity of the patient.
         slot_uri: NCIT:C93563
         exact_mappings:
-          - OMOP:ethnicity_concept_id
+          - omop:ethnicity_concept_id
       race:
         range: RaceEnum
         description: Race of the patient.
         slot_uri: NCIT:C17049
         exact_mappings:
-          - OMOP:race_concept_id
+          - omop:race_concept_id
     exact_mappings:
-      - OMOP:person 
+      - omop:person 
 
 enums:
   SexEnum:
