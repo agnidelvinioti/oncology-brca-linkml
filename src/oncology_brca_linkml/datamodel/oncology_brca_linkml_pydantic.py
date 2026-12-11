@@ -549,11 +549,12 @@ class Outcome(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca',
          'related_mappings': ['omop:death']})
 
-    os_status: Optional[OsEnum] = Field(default=None, description="""The patient is still alive or deceased.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'], 'slot_uri': 'NCIT:C25717'} })
+    os_status: Optional[OsEnum] = Field(default=None, description="""The patient is still alive or deceased.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'],
+         'related_mappings': ['omop:death'],
+         'slot_uri': 'NCIT:C25717'} })
     os_months: Optional[float] = Field(default=None, description="""The overall survival time for the patient in months.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'], 'slot_uri': 'NCIT:C125201'} })
-    dfs_status: Optional[DfsEnum] = Field(default=None, description="""The patient is still disease-free or has had a recurrence.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['omop:condition_occurrence'],
-         'domain_of': ['Outcome'],
-         'related_mappings': ['omop:episode']} })
+    dfs_status: Optional[DfsEnum] = Field(default=None, description="""The patient is still disease-free or has had a recurrence.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'],
+         'related_mappings': ['omop:condition_occurrence', 'omop:episode']} })
     dfs_months: Optional[float] = Field(default=None, description="""The disease-free survival time for the patient in months.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'], 'slot_uri': 'NCIT:C17751'} })
 
 

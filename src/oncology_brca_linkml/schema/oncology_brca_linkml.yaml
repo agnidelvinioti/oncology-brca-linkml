@@ -135,6 +135,8 @@ classes:
         range: OsEnum
         description: The patient is still alive or deceased.
         slot_uri: NCIT:C25717
+        related_mappings:
+          - omop:death
       os_months:
         range: float
         description: The overall survival time for the patient in months.
@@ -143,9 +145,8 @@ classes:
       dfs_status:
         range: DfsEnum
         description: The patient is still disease-free or has had a recurrence. 
-        close_mappings:
-          - omop:condition_occurrence
         related_mappings:
+          - omop:condition_occurrence
           - omop:episode
       dfs_months:
         range: float 
