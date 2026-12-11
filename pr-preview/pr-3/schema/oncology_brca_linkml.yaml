@@ -24,8 +24,8 @@ prefixes:
   obo:
     prefix_prefix: obo
     prefix_reference: http://purl.obolibrary.org/obo/
-  OMOP:
-    prefix_prefix: OMOP
+  omop:
+    prefix_prefix: omop
     prefix_reference: https://ohdsi.github.io/CommonDataModel/cdm55.html#
 default_prefix: oncology_brca
 default_range: string
@@ -394,7 +394,7 @@ slots:
     mappings:
     - NCIT:C28421
     close_mappings:
-    - OMOP:gender_concept_id
+    - omop:gender_concept_id
     slot_uri: NCIT:C28421
     alias: sex
     owner: Patient
@@ -408,7 +408,7 @@ slots:
     mappings:
     - NCIT:C93563
     exact_mappings:
-    - OMOP:ethnicity_concept_id
+    - omop:ethnicity_concept_id
     slot_uri: NCIT:C93563
     alias: ethnicity
     owner: Patient
@@ -422,7 +422,7 @@ slots:
     mappings:
     - NCIT:C17049
     exact_mappings:
-    - OMOP:race_concept_id
+    - omop:race_concept_id
     slot_uri: NCIT:C17049
     alias: race
     owner: Patient
@@ -452,7 +452,7 @@ classes:
     description: A person with breast cancer in the TCGA BRCA cohort.
     from_schema: https://w3id.org/agnidelvinioti/oncology-brca
     exact_mappings:
-    - OMOP:person
+    - omop:person
     slots:
     - patient__id
     - patient__age_at_diagnosis
@@ -477,26 +477,26 @@ classes:
         name: sex
         description: Sex of the patient.
         close_mappings:
-        - OMOP:gender_concept_id
+        - omop:gender_concept_id
         slot_uri: NCIT:C28421
         range: SexEnum
       ethnicity:
         name: ethnicity
         description: Ethnicity of the patient.
         exact_mappings:
-        - OMOP:ethnicity_concept_id
+        - omop:ethnicity_concept_id
         slot_uri: NCIT:C93563
         range: EthnicityEnum
       race:
         name: race
         description: Race of the patient.
         exact_mappings:
-        - OMOP:race_concept_id
+        - omop:race_concept_id
         slot_uri: NCIT:C17049
         range: RaceEnum
     class_uri: oncology_brca:Patient
 metamodel_version: 1.12.0
 source_file: oncology_brca_linkml.yaml
-source_file_date: '2026-12-11T13:18:42'
+source_file_date: '2026-12-11T13:25:44'
 source_file_size: 2660
 
