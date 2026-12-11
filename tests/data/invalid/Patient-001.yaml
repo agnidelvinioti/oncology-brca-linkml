@@ -1,0 +1,6 @@
+# Example data object
+id: TCGA-3C-AALI
+age: -2
+sex: female
+race: white
+ethnicity: not_hispanic_or_latino
