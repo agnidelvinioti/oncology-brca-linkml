@@ -165,6 +165,236 @@ class CancerSubTypeEnum(str, Enum):
     """
 
 
+class AJCCEditionEnum(str, Enum):
+    """
+    AJCC Cancer Staging Manual edition.
+    """
+    ajcc_3rd = "ajcc_3rd"
+    """
+    AJCC 3rd edition
+    """
+    ajcc_4th = "ajcc_4th"
+    """
+    AJCC 4th edition
+    """
+    ajcc_5th = "ajcc_5th"
+    """
+    AJCC 5th edition
+    """
+    ajcc_6th = "ajcc_6th"
+    """
+    AJCC 6th edition
+    """
+    ajcc_7th = "ajcc_7th"
+    """
+    AJCC 7th edition
+    """
+
+
+class AJCCStageEnum(str, Enum):
+    """
+    AJCC overall stage groups. meaning = generic NCIt stage term; related_mappings = breast-specific NCIt terms (AJCC v6/v7) where they exist.
+    """
+    stage_i = "stage_i"
+    """
+    Stage I
+    """
+    stage_ia = "stage_ia"
+    """
+    Stage IA
+    """
+    stage_ib = "stage_ib"
+    """
+    Stage IB
+    """
+    stage_ii = "stage_ii"
+    """
+    Stage II
+    """
+    stage_iia = "stage_iia"
+    """
+    Stage IIA
+    """
+    stage_iib = "stage_iib"
+    """
+    Stage IIB
+    """
+    stage_iii = "stage_iii"
+    """
+    Stage III
+    """
+    stage_iiia = "stage_iiia"
+    """
+    Stage IIIA
+    """
+    stage_iiib = "stage_iiib"
+    """
+    Stage IIIB
+    """
+    stage_iiic = "stage_iiic"
+    """
+    Stage IIIC
+    """
+    stage_iv = "stage_iv"
+    """
+    Stage IV
+    """
+    stage_x = "stage_x"
+    """
+    Stage cannot be assessed (source "STAGE X"). Not a stage group.
+    """
+
+
+class PathologicTStageEnum(str, Enum):
+    """
+    Pathologic primary tumour (pT) category, as recorded in TCGA PATH_T_STAGE. meaning = generic NCIt pT term; related_mappings = breast-specific NCIt terms (AJCC v6/v7) where they exist. Mixed AJCC editions in the source.
+    """
+    tx = "tx"
+    """
+    TX (not assessed)
+    """
+    t1 = "t1"
+    """
+    T1
+    """
+    t1a = "t1a"
+    """
+    T1A
+    """
+    t1b = "t1b"
+    """
+    T1B
+    """
+    t1c = "t1c"
+    """
+    T1C
+    """
+    t2 = "t2"
+    """
+    T2
+    """
+    t2a = "t2a"
+    """
+    T2A (no breast-specific AJCC category)
+    """
+    t2b = "t2b"
+    """
+    T2B (no breast-specific AJCC category)
+    """
+    t3 = "t3"
+    """
+    T3
+    """
+    t3a = "t3a"
+    """
+    T3A (no breast-specific AJCC category)
+    """
+    t4 = "t4"
+    """
+    T4
+    """
+    t4b = "t4b"
+    """
+    T4B
+    """
+    t4d = "t4d"
+    """
+    T4D
+    """
+
+
+class PathologicNStageEnum(str, Enum):
+    """
+    Pathologic regional lymph node (pN) category, as recorded in TCGA PATH_N_STAGE. meaning = generic NCIt pN term; related_mappings = breast-specific NCIt terms (AJCC v6/v7) where they exist.
+    """
+    nx = "nx"
+    """
+    NX (not assessed)
+    """
+    n0 = "n0"
+    """
+    N0
+    """
+    n0_i_minus = "n0_i_minus"
+    """
+    N0 (I-)
+    """
+    n0_i_plus = "n0_i_plus"
+    """
+    N0 (I+)
+    """
+    n0_mol_plus = "n0_mol_plus"
+    """
+    N0 (MOL+)
+    """
+    n1 = "n1"
+    """
+    N1
+    """
+    n1mi = "n1mi"
+    """
+    N1MI
+    """
+    n1a = "n1a"
+    """
+    N1A
+    """
+    n1b = "n1b"
+    """
+    N1B
+    """
+    n1c = "n1c"
+    """
+    N1C
+    """
+    n2 = "n2"
+    """
+    N2
+    """
+    n2a = "n2a"
+    """
+    N2A
+    """
+    n3 = "n3"
+    """
+    N3
+    """
+    n3a = "n3a"
+    """
+    N3A
+    """
+    n3b = "n3b"
+    """
+    N3B
+    """
+    n3c = "n3c"
+    """
+    N3C
+    """
+
+
+class PathologicMStageEnum(str, Enum):
+    """
+    Distant metastasis (M) category, as recorded in TCGA PATH_M_STAGE. meaning = generic NCIt M term; related_mappings = breast-specific NCIt terms where they exist.
+    """
+    mx = "mx"
+    """
+    MX (not assessed; removed in AJCC 7th edition)
+    """
+    m0 = "m0"
+    """
+    M0
+    """
+    cm0_i_plus = "cm0_i_plus"
+    """
+    CM0 (I+)
+    """
+    m1 = "m1"
+    """
+    M1
+    """
+
+
 
 class Cohort(ConfiguredBaseModel):
     """
@@ -222,6 +452,8 @@ class PrimaryTumor(ConfiguredBaseModel):
     icdo3_site: Optional[str] = Field(default=None, description="""The ICD-O-3 site, e.g. C50.9.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor']} })
     icdo3_histology: Optional[str] = Field(default=None, description="""The ICD-O-3 histology code for the diagnosis, e.g. 8500/3.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor']} })
     pam50_subtype: Optional[CancerSubTypeEnum] = Field(default=None, description="""The PAM50 molecular subtype of the tumor, e.g. Luminal A.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'], 'related_mappings': ['omop:measurement']} })
+    tumor_stage: Optional[Staging] = Field(default=None, description="""The tumor stage at diagnosis, e.g. Stage II.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'],
+         'related_mappings': ['omop:measurement.measurement_event_id']} })
 
     @field_validator('icd10_code')
     def pattern_icd10_code(cls, v):
@@ -263,8 +495,27 @@ class PrimaryTumor(ConfiguredBaseModel):
         return v
 
 
+class Staging(ConfiguredBaseModel):
+    """
+    The staging information for a breast cancer diagnosis.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca',
+         'related_mappings': ['omop:measurement']})
+
+    ajcc_stage: Optional[AJCCStageEnum] = Field(default=None, description="""The AJCC stage of the tumor at diagnosis, e.g. Stage II.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+         'related_mappings': ['omop:measurement.measurement_concept_id']} })
+    ajcc_version: Optional[AJCCEditionEnum] = Field(default=None, description="""The version of the AJCC staging system used.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging']} })
+    pathologic_t_stage: Optional[PathologicTStageEnum] = Field(default=None, description="""The pathologic T stage of the tumor at diagnosis, e.g. T1.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+         'related_mappings': ['omop:measurement.measurement_concept_id']} })
+    pathologic_n_stage: Optional[PathologicNStageEnum] = Field(default=None, description="""The pathologic N stage of the tumor at diagnosis, e.g. N0.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+         'related_mappings': ['omop:measurement.measurement_concept_id']} })
+    pathologic_m_stage: Optional[PathologicMStageEnum] = Field(default=None, description="""The pathologic M stage of the tumor at diagnosis, e.g. M0.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
+         'related_mappings': ['omop:measurement.measurement_concept_id']} })
+
+
 # Model rebuild
 # see https://pydantic-docs.helpmanual.io/usage/models/#rebuilding-a-model
 Cohort.model_rebuild()
 Patient.model_rebuild()
 PrimaryTumor.model_rebuild()
+Staging.model_rebuild()

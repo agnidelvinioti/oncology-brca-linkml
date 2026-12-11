@@ -9,4 +9,10 @@ diagnosis:
   icdo3_site: C50.9
   icdo3_histology: 8500/3
   pam50_subtype: luminal_a
+  tumor_stage:
+    ajcc_stage: stage_ii
+    ajcc_version: ajcc_7th
+    pathologic_t_stage: t2
+    pathologic_n_stage: n0
+    pathologic_m_stage: m0
 

@@ -87,8 +87,42 @@ classes:
         description: The PAM50 molecular subtype of the tumor, e.g. Luminal A.
         related_mappings: 
           - omop:measurement
+      tumor_stage:
+        range:  Staging
+        description: The tumor stage at diagnosis, e.g. Stage II.
+        related_mappings:
+          - omop:measurement.measurement_event_id
     close_mappings:
       - omop:condition_occurrence
+
+  Staging:
+    description: The staging information for a breast cancer diagnosis.
+    attributes:
+      ajcc_stage:
+        range: AJCCStageEnum
+        description: The AJCC stage of the tumor at diagnosis, e.g. Stage II.
+        related_mappings:
+          - omop:measurement.measurement_concept_id
+      ajcc_version:
+        range: AJCCEditionEnum
+        description: The version of the AJCC staging system used.
+      pathologic_t_stage: 
+        range: PathologicTStageEnum
+        description: The pathologic T stage of the tumor at diagnosis, e.g. T1.
+        related_mappings:
+          - omop:measurement.measurement_concept_id      
+      pathologic_n_stage:
+        range: PathologicNStageEnum        
+        description: The pathologic N stage of the tumor at diagnosis, e.g. N0.
+        related_mappings:
+          - omop:measurement.measurement_concept_id
+      pathologic_m_stage:
+        range: PathologicMStageEnum
+        description: The pathologic M stage of the tumor at diagnosis, e.g. M0.
+        related_mappings:
+          - omop:measurement.measurement_concept_id
+    related_mappings:
+      - omop:measurement
 
 enums:
 
@@ -149,4 +183,86 @@ enums:
       normal_like:
         description: Normal breast-like
         meaning: NCIT:C53557
-  
+
+  AJCCEditionEnum:
+    description: AJCC Cancer Staging Manual edition.
+    permissible_values:
+      ajcc_3rd: {description: AJCC 3rd edition}
+      ajcc_4th: {description: AJCC 4th edition}
+      ajcc_5th: {description: AJCC 5th edition}
+      ajcc_6th: {description: AJCC 6th edition}
+      ajcc_7th: {description: AJCC 7th edition}
+
+  AJCCStageEnum:
+    description: >-
+      AJCC overall stage groups. meaning = generic NCIt stage term;
+      related_mappings = breast-specific NCIt terms (AJCC v6/v7) where they exist.
+    permissible_values:
+      stage_i:    {description: Stage I,    meaning: NCIT:C27966, related_mappings: [NCIT:C7767, NCIT:C88375]}
+      stage_ia:   {description: Stage IA,   meaning: NCIT:C27975, related_mappings: [NCIT:C85835]}
+      stage_ib:   {description: Stage IB,   meaning: NCIT:C27976, related_mappings: [NCIT:C85836]}
+      stage_ii:   {description: Stage II,   meaning: NCIT:C28054, related_mappings: [NCIT:C7768]}
+      stage_iia:  {description: Stage IIA,  meaning: NCIT:C27967, related_mappings: [NCIT:C5454]}
+      stage_iib:  {description: Stage IIB,  meaning: NCIT:C27968, related_mappings: [NCIT:C5455]}
+      stage_iii:  {description: Stage III,  meaning: NCIT:C27970, related_mappings: [NCIT:C7769, NCIT:C88376]}
+      stage_iiia: {description: Stage IIIA, meaning: NCIT:C27977, related_mappings: [NCIT:C7770]}
+      stage_iiib: {description: Stage IIIB, meaning: NCIT:C27978, related_mappings: [NCIT:C7782]}
+      stage_iiic: {description: Stage IIIC, meaning: NCIT:C27982, related_mappings: [NCIT:C27828, NCIT:C88377]}
+      stage_iv:   {description: Stage IV,   meaning: NCIT:C27971, related_mappings: [NCIT:C3995]}
+      stage_x:
+        description: Stage cannot be assessed (source "STAGE X"). Not a stage group.
+        meaning: NCIT:C95957
+
+  PathologicTStageEnum:
+    description: >-
+      Pathologic primary tumour (pT) category, as recorded in TCGA PATH_T_STAGE.
+      meaning = generic NCIt pT term; related_mappings = breast-specific NCIt
+      terms (AJCC v6/v7) where they exist. Mixed AJCC editions in the source.
+    permissible_values:
+      tx:  {description: TX (not assessed), meaning: NCIT:C48737, related_mappings: [NCIT:C48972]}
+      t1:  {description: T1,  meaning: NCIT:C48759, related_mappings: [NCIT:C48978]}
+      t1a: {description: T1A, meaning: NCIT:C48760, related_mappings: [NCIT:C48980]}
+      t1b: {description: T1B, meaning: NCIT:C48761, related_mappings: [NCIT:C48981]}
+      t1c: {description: T1C, meaning: NCIT:C48763, related_mappings: [NCIT:C48982]}
+      t2:  {description: T2,  meaning: NCIT:C48764, related_mappings: [NCIT:C48983]}
+      t2a: {description: T2A (no breast-specific AJCC category), meaning: NCIT:C48765}
+      t2b: {description: T2B (no breast-specific AJCC category), meaning: NCIT:C48766}
+      t3:  {description: T3,  meaning: NCIT:C48768, related_mappings: [NCIT:C48984]}
+      t3a: {description: T3A (no breast-specific AJCC category), meaning: NCIT:C48769}
+      t4:  {description: T4,  meaning: NCIT:C48772, related_mappings: [NCIT:C48985]}
+      t4b: {description: T4B, meaning: NCIT:C48774, related_mappings: [NCIT:C48987]}
+      t4d: {description: T4D, meaning: NCIT:C48776, related_mappings: [NCIT:C48989]}
+
+  PathologicNStageEnum:
+    description: >-
+      Pathologic regional lymph node (pN) category, as recorded in TCGA PATH_N_STAGE.
+      meaning = generic NCIt pN term; related_mappings = breast-specific NCIt
+      terms (AJCC v6/v7) where they exist.
+    permissible_values:
+      nx:          {description: NX (not assessed), meaning: NCIT:C48718, related_mappings: [NCIT:C48990]}
+      n0:          {description: N0,        meaning: NCIT:C48745, related_mappings: [NCIT:C48991, NCIT:C88349]}
+      n0_i_minus:  {description: N0 (I-),   meaning: NCIT:C95921, related_mappings: [NCIT:C48992, NCIT:C88350]}
+      n0_i_plus:   {description: N0 (I+),   meaning: NCIT:C95922, related_mappings: [NCIT:C48993, NCIT:C88351]}
+      n0_mol_plus: {description: N0 (MOL+), meaning: NCIT:C95925, related_mappings: [NCIT:C48995]}
+      n1:          {description: N1,        meaning: NCIT:C48746, related_mappings: [NCIT:C48996, NCIT:C88352]}
+      n1mi:        {description: N1MI,      meaning: NCIT:C95955, related_mappings: [NCIT:C48997, NCIT:C88353]}
+      n1a:         {description: N1A,       meaning: NCIT:C48747, related_mappings: [NCIT:C48998]}
+      n1b:         {description: N1B,       meaning: NCIT:C48748, related_mappings: [NCIT:C48999, NCIT:C88354]}
+      n1c:         {description: N1C,       meaning: NCIT:C48749, related_mappings: [NCIT:C49000, NCIT:C88355]}
+      n2:          {description: N2,        meaning: NCIT:C48750, related_mappings: [NCIT:C49001, NCIT:C88358]}
+      n2a:         {description: N2A,       meaning: NCIT:C48751, related_mappings: [NCIT:C49002]}
+      n3:          {description: N3,        meaning: NCIT:C48754, related_mappings: [NCIT:C49004, NCIT:C88361]}
+      n3a:         {description: N3A,       meaning: NCIT:C48755, related_mappings: [NCIT:C49005]}
+      n3b:         {description: N3B,       meaning: NCIT:C48756, related_mappings: [NCIT:C49006, NCIT:C88362]}
+      n3c:         {description: N3C,       meaning: NCIT:C48757, related_mappings: [NCIT:C49007]}
+
+  PathologicMStageEnum:
+    description: >-
+      Distant metastasis (M) category, as recorded in TCGA PATH_M_STAGE.
+      meaning = generic NCIt M term; related_mappings = breast-specific NCIt
+      terms where they exist.
+    permissible_values:
+      mx:         {description: MX (not assessed; removed in AJCC 7th edition), meaning: NCIT:C48704, related_mappings: [NCIT:C49010]}
+      m0:         {description: M0,        meaning: NCIT:C48699, related_mappings: [NCIT:C49008]}
+      cm0_i_plus: {description: CM0 (I+),  meaning: NCIT:C95956, related_mappings: [NCIT:C88372]}
+      m1:         {description: M1,        meaning: NCIT:C48700, related_mappings: [NCIT:C49009]}
