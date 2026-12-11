@@ -667,9 +667,12 @@ class DfsEnum(EnumDefinitionImpl):
     )
 
 class DiagnosisEnum(EnumDefinitionImpl):
-
+    """
+    The primary diagnosis of the patient.
+    """
     _defn = EnumDefinition(
         name="DiagnosisEnum",
+        description="The primary diagnosis of the patient.",
     )
 
 class YesNoEnum(EnumDefinitionImpl):

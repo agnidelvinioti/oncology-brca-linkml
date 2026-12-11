@@ -424,6 +424,9 @@ class DfsEnum(str, Enum):
 
 
 class DiagnosisEnum(str):
+    """
+    The primary diagnosis of the patient.
+    """
     pass
 
 
@@ -577,7 +580,15 @@ class Staging(ConfiguredBaseModel):
     The staging information for a breast cancer diagnosis.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca',
-         'related_mappings': ['omop:measurement']})
+         'related_mappings': ['omop:measurement'],
+         'rules': [{'postconditions': {'slot_conditions': {'ajcc_stage': {'equals_string': 'stage_iv',
+                                                                          'name': 'ajcc_stage'}}},
+                    'preconditions': {'slot_conditions': {'pathologic_m_stage': {'equals_string': 'm1',
+                                                                                 'name': 'pathologic_m_stage'}}}},
+                   {'postconditions': {'slot_conditions': {'pathologic_m_stage': {'equals_string': 'm1',
+                                                                                  'name': 'pathologic_m_stage'}}},
+                    'preconditions': {'slot_conditions': {'ajcc_stage': {'equals_string': 'stage_iv',
+                                                                         'name': 'ajcc_stage'}}}}]})
 
     ajcc_stage: Optional[AJCCStageEnum] = Field(default=None, description="""The AJCC stage of the tumor at diagnosis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Staging'],
          'examples': [{'value': 'stage_iib'}],
@@ -599,7 +610,16 @@ class Outcome(ConfiguredBaseModel):
     The outcome information for a breast cancer diagnosis.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca',
-         'related_mappings': ['omop:death']})
+         'related_mappings': ['omop:death'],
+         'rules': [{'postconditions': {'slot_conditions': {'os_months': {'name': 'os_months',
+                                                                         'required': True}}},
+                    'preconditions': {'slot_conditions': {'os_status': {'equals_string': 'deceased',
+                                                                        'name': 'os_status'}}}},
+                   {'postconditions': {'slot_conditions': {'dfs_months': {'name': 'dfs_months',
+                                                                          'required': True}}},
+                    'preconditions': {'slot_conditions': {'dfs_status': {'equals_string_in': ['recurrence_or_progression',
+                                                                                              'disease_free'],
+                                                                         'name': 'dfs_status'}}}}]})
 
     os_status: Optional[OsEnum] = Field(default=None, description="""The patient is still alive or deceased.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Outcome'],
          'examples': [{'value': 'alive'}],

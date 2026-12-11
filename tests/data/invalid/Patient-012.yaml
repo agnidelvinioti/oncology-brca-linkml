@@ -1,0 +1,6 @@
+# Invalid (rule): Stage IV but not M1
+id: TCGA-A2-A0SV
+primary_tumor:
+  tumor_stage:
+    ajcc_stage: stage_iv
+    pathologic_m_stage: m0

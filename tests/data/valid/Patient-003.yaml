@@ -1,0 +1,5 @@
+# Valid: outcome without os_status or dfs_status. Checks that the rules
+# only fire when their precondition is present (no false positives).
+id: TCGA-OL-A66H
+outcome:
+  cancer_status: tumor_free

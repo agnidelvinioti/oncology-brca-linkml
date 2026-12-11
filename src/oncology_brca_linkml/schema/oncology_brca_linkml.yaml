@@ -172,6 +172,23 @@ classes:
           - omop:measurement.measurement_concept_id
     related_mappings:
       - omop:measurement
+    rules:
+      - preconditions:
+          slot_conditions:
+            pathologic_m_stage:
+              equals_string: m1
+        postconditions:
+          slot_conditions:
+            ajcc_stage:
+              equals_string: stage_iv
+      - preconditions:
+          slot_conditions:
+            ajcc_stage:
+              equals_string: stage_iv
+        postconditions:
+          slot_conditions:
+            pathologic_m_stage:
+              equals_string: m1
 
   Outcome:
     description: The outcome information for a breast cancer diagnosis.
@@ -213,6 +230,23 @@ classes:
           - value: "tumor_free"
         related_mappings:
           - omop:observation
+    rules:
+      - preconditions:
+          slot_conditions:
+            os_status:
+              equals_string: deceased
+        postconditions:
+          slot_conditions:
+            os_months:
+              required: True
+      - preconditions:
+          slot_conditions:
+            dfs_status:
+              equals_string_in: [recurrence_or_progression, disease_free]
+        postconditions:
+          slot_conditions:
+            dfs_months:
+              required: True
     related_mappings:
       - omop:death
 

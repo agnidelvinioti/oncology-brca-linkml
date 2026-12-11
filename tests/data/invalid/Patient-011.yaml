@@ -1,0 +1,7 @@
+# Invalid (rule): M1 but not Stage IV. Real case from the data: TCGA-B6-A0X1
+# is recorded as M1 with STAGE IIB (found in the exploration notebook).
+id: TCGA-B6-A0X1
+primary_tumor:
+  tumor_stage:
+    ajcc_stage: stage_iib
+    pathologic_m_stage: m1

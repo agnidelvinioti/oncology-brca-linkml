@@ -1,0 +1,26 @@
+# Valid: TCGA-A2-A0SV, deceased with survival months, M1 with Stage IV
+# (satisfies all rules; real values from the TCGA CSV)
+id: TCGA-A2-A0SV
+age_at_diagnosis: 63
+sex: female
+race: white
+ethnicity: not_hispanic_or_latino
+prior_malignancy: "no"
+primary_tumor:
+  icd10_code: C50.9
+  icdo3_site: C50.9
+  icdo3_histology: 8500/3
+  pam50_subtype: luminal_b
+  tumor_stage:
+    ajcc_stage: stage_iv
+    ajcc_version: ajcc_6th
+    pathologic_t_stage: t2
+    pathologic_n_stage: n2a
+    pathologic_m_stage: m1
+  treatment:
+    radiation_therapy: "yes"
+    neoadjuvant_therapy: "no"
+outcome:
+  os_status: deceased
+  os_months: 27.12
+  cancer_status: with_tumor
