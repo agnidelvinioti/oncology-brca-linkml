@@ -1,0 +1,1223 @@
+name: oncology_brca
+title: Oncology BRCA clinical model
+id: https://w3id.org/agnidelvinioti/oncology-brca
+version: 0.1.0
+imports:
+- linkml:types
+license: MIT
+prefixes:
+  linkml:
+    prefix_prefix: linkml
+    prefix_reference: https://w3id.org/linkml/
+  oncology_brca:
+    prefix_prefix: oncology_brca
+    prefix_reference: https://w3id.org/agnidelvinioti/oncology-brca/
+  NCIT:
+    prefix_prefix: NCIT
+    prefix_reference: http://purl.obolibrary.org/obo/NCIT_
+  MONDO:
+    prefix_prefix: MONDO
+    prefix_reference: http://purl.obolibrary.org/obo/MONDO_
+  rdfs:
+    prefix_prefix: rdfs
+    prefix_reference: http://www.w3.org/2000/01/rdf-schema#
+  obo:
+    prefix_prefix: obo
+    prefix_reference: http://purl.obolibrary.org/obo/
+  omop:
+    prefix_prefix: omop
+    prefix_reference: https://ohdsi.github.io/CommonDataModel/cdm55.html#
+default_prefix: oncology_brca
+default_range: string
+types:
+  string:
+    name: string
+    definition_uri: https://w3id.org/linkml/String
+    description: A character string
+    notes:
+    - In RDF serializations, a slot with range of string is treated as a literal or
+      type xsd:string. If you are authoring schemas in LinkML YAML, the type is referenced
+      with the lower case "string".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Text
+    base: str
+    uri: xsd:string
+  integer:
+    name: integer
+    definition_uri: https://w3id.org/linkml/Integer
+    description: An integer
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "integer".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Integer
+    base: int
+    uri: xsd:integer
+  boolean:
+    name: boolean
+    definition_uri: https://w3id.org/linkml/Boolean
+    description: A binary (true or false) value
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "boolean".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Boolean
+    base: Bool
+    uri: xsd:boolean
+    repr: bool
+  float:
+    name: float
+    definition_uri: https://w3id.org/linkml/Float
+    description: A real number that conforms to the xsd:float specification
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "float".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Float
+    base: float
+    uri: xsd:float
+  double:
+    name: double
+    definition_uri: https://w3id.org/linkml/Double
+    description: A real number that conforms to the xsd:double specification
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "double".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    close_mappings:
+    - schema:Float
+    base: float
+    uri: xsd:double
+  decimal:
+    name: decimal
+    definition_uri: https://w3id.org/linkml/Decimal
+    description: A real number with arbitrary precision that conforms to the xsd:decimal
+      specification
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "decimal".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    broad_mappings:
+    - schema:Number
+    base: Decimal
+    uri: xsd:decimal
+  time:
+    name: time
+    definition_uri: https://w3id.org/linkml/Time
+    description: A time object represents a (local) time of day, independent of any
+      particular day
+    notes:
+    - URI is dateTime because OWL reasoners do not work with straight date or time
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "time".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Time
+    base: XSDTime
+    uri: xsd:time
+    repr: str
+  date:
+    name: date
+    definition_uri: https://w3id.org/linkml/Date
+    description: a date (year, month and day) in an idealized calendar
+    notes:
+    - URI is dateTime because OWL reasoners don't work with straight date or time
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "date".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Date
+    base: XSDDate
+    uri: xsd:date
+    repr: str
+  datetime:
+    name: datetime
+    definition_uri: https://w3id.org/linkml/Datetime
+    description: The combination of a date and time
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "datetime".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:DateTime
+    base: XSDDateTime
+    uri: xsd:dateTime
+    repr: str
+  date_or_datetime:
+    name: date_or_datetime
+    definition_uri: https://w3id.org/linkml/DateOrDatetime
+    description: Either a date or a datetime
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "date_or_datetime".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: linkml:DateOrDatetime
+    repr: str
+  uriorcurie:
+    name: uriorcurie
+    definition_uri: https://w3id.org/linkml/Uriorcurie
+    description: a URI or a CURIE
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "uriorcurie".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: URIorCURIE
+    uri: xsd:anyURI
+    repr: str
+  curie:
+    name: curie
+    definition_uri: https://w3id.org/linkml/Curie
+    conforms_to: https://www.w3.org/TR/curie/
+    description: a compact URI
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "curie".
+    comments:
+    - in RDF serializations this MUST be expanded to a URI
+    - in non-RDF serializations MAY be serialized as the compact representation
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: Curie
+    uri: xsd:string
+    repr: str
+  uri:
+    name: uri
+    definition_uri: https://w3id.org/linkml/Uri
+    conforms_to: https://www.ietf.org/rfc/rfc3987.txt
+    description: a complete URI
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "uri".
+    comments:
+    - in RDF serializations a slot with range of uri is treated as a literal or type
+      xsd:anyURI unless it is an identifier or a reference to an identifier, in which
+      case it is translated directly to a node
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    close_mappings:
+    - schema:URL
+    base: URI
+    uri: xsd:anyURI
+    repr: str
+  ncname:
+    name: ncname
+    definition_uri: https://w3id.org/linkml/Ncname
+    description: Prefix part of CURIE
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "ncname".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: NCName
+    uri: xsd:string
+    repr: str
+  objectidentifier:
+    name: objectidentifier
+    definition_uri: https://w3id.org/linkml/Objectidentifier
+    description: A URI or CURIE that represents an object in the model.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "objectidentifier".
+    comments:
+    - Used for inheritance and type checking
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: ElementIdentifier
+    uri: shex:iri
+    repr: str
+  nodeidentifier:
+    name: nodeidentifier
+    definition_uri: https://w3id.org/linkml/Nodeidentifier
+    description: A URI, CURIE or BNODE that represents a node in a model.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "nodeidentifier".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: NodeIdentifier
+    uri: shex:nonLiteral
+    repr: str
+  jsonpointer:
+    name: jsonpointer
+    definition_uri: https://w3id.org/linkml/Jsonpointer
+    conforms_to: https://datatracker.ietf.org/doc/html/rfc6901
+    description: A string encoding a JSON Pointer. The value of the string MUST conform
+      to JSON Point syntax and SHOULD dereference to a valid object within the current
+      instance document when encoded in tree form.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "jsonpointer".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: xsd:string
+    repr: str
+  jsonpath:
+    name: jsonpath
+    definition_uri: https://w3id.org/linkml/Jsonpath
+    conforms_to: https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html
+    description: A string encoding a JSON Path. The value of the string MUST conform
+      to JSON Point syntax and SHOULD dereference to zero or more valid objects within
+      the current instance document when encoded in tree form.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "jsonpath".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: xsd:string
+    repr: str
+  sparqlpath:
+    name: sparqlpath
+    definition_uri: https://w3id.org/linkml/Sparqlpath
+    conforms_to: https://www.w3.org/TR/sparql11-query/#propertypaths
+    description: A string encoding a SPARQL Property Path. The value of the string
+      MUST conform to SPARQL syntax and SHOULD dereference to zero or more valid objects
+      within the current instance document when encoded as RDF.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "sparqlpath".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: xsd:string
+    repr: str
+enums:
+  SexEnum:
+    name: SexEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/SexEnum
+    description: Sex of the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      male:
+        text: male
+        description: Male
+        meaning: NCIT:C20197
+      female:
+        text: female
+        description: Female
+        meaning: NCIT:C16576
+  RaceEnum:
+    name: RaceEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/RaceEnum
+    description: Race of the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      white:
+        text: white
+        description: White
+        meaning: NCIT:C41261
+      black_or_african_american:
+        text: black_or_african_american
+        description: Black or African American
+        meaning: NCIT:C16352
+      asian:
+        text: asian
+        description: Asian
+        meaning: NCIT:C41260
+      american_indian_or_alaska_native:
+        text: american_indian_or_alaska_native
+        description: American Indian or Alaska Native
+        meaning: NCIT:C41259
+  EthnicityEnum:
+    name: EthnicityEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/EthnicityEnum
+    description: Ethnicity of the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      hispanic_or_latino:
+        text: hispanic_or_latino
+        description: Hispanic or Latino
+        meaning: NCIT:C17459
+      not_hispanic_or_latino:
+        text: not_hispanic_or_latino
+        description: Not Hispanic or Latino
+        meaning: NCIT:C41222
+  CancerSubTypeEnum:
+    name: CancerSubTypeEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/CancerSubTypeEnum
+    description: PAM50 intrinsic subtypes.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      luminal_a:
+        text: luminal_a
+        description: Luminal A
+        meaning: NCIT:C53554
+      luminal_b:
+        text: luminal_b
+        description: Luminal B
+        meaning: NCIT:C53555
+      her2_enriched:
+        text: her2_enriched
+        description: HER2-enriched (by gene expression). Not the same as clinical
+          HER2-positive (IHC/ISH), so only a close match.
+        close_mappings:
+        - NCIT:C53556
+      basal_like:
+        text: basal_like
+        description: Basal-like
+        meaning: NCIT:C53558
+      normal_like:
+        text: normal_like
+        description: Normal breast-like
+        meaning: NCIT:C53557
+  AJCCEditionEnum:
+    name: AJCCEditionEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/AJCCEditionEnum
+    description: AJCC Cancer Staging Manual edition.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      ajcc_3rd:
+        text: ajcc_3rd
+        description: AJCC 3rd edition
+      ajcc_4th:
+        text: ajcc_4th
+        description: AJCC 4th edition
+      ajcc_5th:
+        text: ajcc_5th
+        description: AJCC 5th edition
+      ajcc_6th:
+        text: ajcc_6th
+        description: AJCC 6th edition
+      ajcc_7th:
+        text: ajcc_7th
+        description: AJCC 7th edition
+  AJCCStageEnum:
+    name: AJCCStageEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/AJCCStageEnum
+    description: AJCC overall stage groups. meaning = generic NCIt stage term; related_mappings
+      = breast-specific NCIt terms (AJCC v6/v7) where they exist.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      stage_i:
+        text: stage_i
+        description: Stage I
+        meaning: NCIT:C27966
+        related_mappings:
+        - NCIT:C7767
+        - NCIT:C88375
+      stage_ia:
+        text: stage_ia
+        description: Stage IA
+        meaning: NCIT:C27975
+        related_mappings:
+        - NCIT:C85835
+      stage_ib:
+        text: stage_ib
+        description: Stage IB
+        meaning: NCIT:C27976
+        related_mappings:
+        - NCIT:C85836
+      stage_ii:
+        text: stage_ii
+        description: Stage II
+        meaning: NCIT:C28054
+        related_mappings:
+        - NCIT:C7768
+      stage_iia:
+        text: stage_iia
+        description: Stage IIA
+        meaning: NCIT:C27967
+        related_mappings:
+        - NCIT:C5454
+      stage_iib:
+        text: stage_iib
+        description: Stage IIB
+        meaning: NCIT:C27968
+        related_mappings:
+        - NCIT:C5455
+      stage_iii:
+        text: stage_iii
+        description: Stage III
+        meaning: NCIT:C27970
+        related_mappings:
+        - NCIT:C7769
+        - NCIT:C88376
+      stage_iiia:
+        text: stage_iiia
+        description: Stage IIIA
+        meaning: NCIT:C27977
+        related_mappings:
+        - NCIT:C7770
+      stage_iiib:
+        text: stage_iiib
+        description: Stage IIIB
+        meaning: NCIT:C27978
+        related_mappings:
+        - NCIT:C7782
+      stage_iiic:
+        text: stage_iiic
+        description: Stage IIIC
+        meaning: NCIT:C27982
+        related_mappings:
+        - NCIT:C27828
+        - NCIT:C88377
+      stage_iv:
+        text: stage_iv
+        description: Stage IV
+        meaning: NCIT:C27971
+        related_mappings:
+        - NCIT:C3995
+      stage_x:
+        text: stage_x
+        description: Stage cannot be assessed (source "STAGE X"). Not a stage group.
+        meaning: NCIT:C95957
+  PathologicTStageEnum:
+    name: PathologicTStageEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/PathologicTStageEnum
+    description: Pathologic primary tumour (pT) category, as recorded in TCGA PATH_T_STAGE.
+      meaning = generic NCIt pT term; related_mappings = breast-specific NCIt terms
+      (AJCC v6/v7) where they exist. Mixed AJCC editions in the source.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      tx:
+        text: tx
+        description: TX (not assessed)
+        meaning: NCIT:C48737
+        related_mappings:
+        - NCIT:C48972
+      t1:
+        text: t1
+        description: T1
+        meaning: NCIT:C48759
+        related_mappings:
+        - NCIT:C48978
+      t1a:
+        text: t1a
+        description: T1A
+        meaning: NCIT:C48760
+        related_mappings:
+        - NCIT:C48980
+      t1b:
+        text: t1b
+        description: T1B
+        meaning: NCIT:C48761
+        related_mappings:
+        - NCIT:C48981
+      t1c:
+        text: t1c
+        description: T1C
+        meaning: NCIT:C48763
+        related_mappings:
+        - NCIT:C48982
+      t2:
+        text: t2
+        description: T2
+        meaning: NCIT:C48764
+        related_mappings:
+        - NCIT:C48983
+      t2a:
+        text: t2a
+        description: T2A (no breast-specific AJCC category)
+        meaning: NCIT:C48765
+      t2b:
+        text: t2b
+        description: T2B (no breast-specific AJCC category)
+        meaning: NCIT:C48766
+      t3:
+        text: t3
+        description: T3
+        meaning: NCIT:C48768
+        related_mappings:
+        - NCIT:C48984
+      t3a:
+        text: t3a
+        description: T3A (no breast-specific AJCC category)
+        meaning: NCIT:C48769
+      t4:
+        text: t4
+        description: T4
+        meaning: NCIT:C48772
+        related_mappings:
+        - NCIT:C48985
+      t4b:
+        text: t4b
+        description: T4B
+        meaning: NCIT:C48774
+        related_mappings:
+        - NCIT:C48987
+      t4d:
+        text: t4d
+        description: T4D
+        meaning: NCIT:C48776
+        related_mappings:
+        - NCIT:C48989
+  PathologicNStageEnum:
+    name: PathologicNStageEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/PathologicNStageEnum
+    description: Pathologic regional lymph node (pN) category, as recorded in TCGA
+      PATH_N_STAGE. meaning = generic NCIt pN term; related_mappings = breast-specific
+      NCIt terms (AJCC v6/v7) where they exist.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      nx:
+        text: nx
+        description: NX (not assessed)
+        meaning: NCIT:C48718
+        related_mappings:
+        - NCIT:C48990
+      n0:
+        text: n0
+        description: N0
+        meaning: NCIT:C48745
+        related_mappings:
+        - NCIT:C48991
+        - NCIT:C88349
+      n0_i_minus:
+        text: n0_i_minus
+        description: N0 (I-)
+        meaning: NCIT:C95921
+        related_mappings:
+        - NCIT:C48992
+        - NCIT:C88350
+      n0_i_plus:
+        text: n0_i_plus
+        description: N0 (I+)
+        meaning: NCIT:C95922
+        related_mappings:
+        - NCIT:C48993
+        - NCIT:C88351
+      n0_mol_plus:
+        text: n0_mol_plus
+        description: N0 (MOL+)
+        meaning: NCIT:C95925
+        related_mappings:
+        - NCIT:C48995
+      n1:
+        text: n1
+        description: N1
+        meaning: NCIT:C48746
+        related_mappings:
+        - NCIT:C48996
+        - NCIT:C88352
+      n1mi:
+        text: n1mi
+        description: N1MI
+        meaning: NCIT:C95955
+        related_mappings:
+        - NCIT:C48997
+        - NCIT:C88353
+      n1a:
+        text: n1a
+        description: N1A
+        meaning: NCIT:C48747
+        related_mappings:
+        - NCIT:C48998
+      n1b:
+        text: n1b
+        description: N1B
+        meaning: NCIT:C48748
+        related_mappings:
+        - NCIT:C48999
+        - NCIT:C88354
+      n1c:
+        text: n1c
+        description: N1C
+        meaning: NCIT:C48749
+        related_mappings:
+        - NCIT:C49000
+        - NCIT:C88355
+      n2:
+        text: n2
+        description: N2
+        meaning: NCIT:C48750
+        related_mappings:
+        - NCIT:C49001
+        - NCIT:C88358
+      n2a:
+        text: n2a
+        description: N2A
+        meaning: NCIT:C48751
+        related_mappings:
+        - NCIT:C49002
+      n3:
+        text: n3
+        description: N3
+        meaning: NCIT:C48754
+        related_mappings:
+        - NCIT:C49004
+        - NCIT:C88361
+      n3a:
+        text: n3a
+        description: N3A
+        meaning: NCIT:C48755
+        related_mappings:
+        - NCIT:C49005
+      n3b:
+        text: n3b
+        description: N3B
+        meaning: NCIT:C48756
+        related_mappings:
+        - NCIT:C49006
+        - NCIT:C88362
+      n3c:
+        text: n3c
+        description: N3C
+        meaning: NCIT:C48757
+        related_mappings:
+        - NCIT:C49007
+  PathologicMStageEnum:
+    name: PathologicMStageEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/PathologicMStageEnum
+    description: Distant metastasis (M) category, as recorded in TCGA PATH_M_STAGE.
+      meaning = generic NCIt M term; related_mappings = breast-specific NCIt terms
+      where they exist.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      mx:
+        text: mx
+        description: MX (not assessed; removed in AJCC 7th edition)
+        meaning: NCIT:C48704
+        related_mappings:
+        - NCIT:C49010
+      m0:
+        text: m0
+        description: M0
+        meaning: NCIT:C48699
+        related_mappings:
+        - NCIT:C49008
+      cm0_i_plus:
+        text: cm0_i_plus
+        description: CM0 (I+)
+        meaning: NCIT:C95956
+        related_mappings:
+        - NCIT:C88372
+      m1:
+        text: m1
+        description: M1
+        meaning: NCIT:C48700
+        related_mappings:
+        - NCIT:C49009
+  OsEnum:
+    name: OsEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/OsEnum
+    description: Overall survival status of the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      alive:
+        text: alive
+        description: Alive
+        meaning: NCIT:C37987
+      deceased:
+        text: deceased
+        description: Deceased
+        meaning: NCIT:C28554
+  DfsEnum:
+    name: DfsEnum
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/DfsEnum
+    description: Disease-free survival status of the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    permissible_values:
+      disease_free:
+        text: disease_free
+        description: Disease-free
+        meaning: NCIT:C173158
+      recurrence_or_progression:
+        text: recurrence_or_progression
+        description: Recurrence or progression
+        close_mappings:
+        - NCIT:C38155
+        - NCIT:C17747
+slots:
+  cohort__patients:
+    name: cohort__patients
+    description: The patients in the cohort.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:patients
+    alias: patients
+    owner: Cohort
+    domain_of:
+    - Cohort
+    range: Patient
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  patient__id:
+    name: patient__id
+    description: TCGA patient barcode, e.g. TCGA-3C-AALI.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    exact_mappings:
+    - omop:person_source_value
+    slot_uri: oncology_brca:id
+    identifier: true
+    alias: id
+    owner: Patient
+    domain_of:
+    - Patient
+    range: string
+    required: true
+    pattern: ^TCGA-[A-Z0-9]{2}-[A-Z0-9]{4}$
+  patient__age_at_diagnosis:
+    name: patient__age_at_diagnosis
+    description: Age of the patient at diagnosis.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:age_at_diagnosis
+    alias: age_at_diagnosis
+    owner: Patient
+    domain_of:
+    - Patient
+    range: integer
+    minimum_value: 0
+    maximum_value: 120
+  patient__sex:
+    name: patient__sex
+    description: Sex of the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    mappings:
+    - NCIT:C28421
+    close_mappings:
+    - omop:gender_concept_id
+    slot_uri: NCIT:C28421
+    alias: sex
+    owner: Patient
+    domain_of:
+    - Patient
+    range: SexEnum
+  patient__ethnicity:
+    name: patient__ethnicity
+    description: Ethnicity of the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    mappings:
+    - NCIT:C93563
+    exact_mappings:
+    - omop:ethnicity_concept_id
+    slot_uri: NCIT:C93563
+    alias: ethnicity
+    owner: Patient
+    domain_of:
+    - Patient
+    range: EthnicityEnum
+  patient__race:
+    name: patient__race
+    description: Race of the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    mappings:
+    - NCIT:C17049
+    exact_mappings:
+    - omop:race_concept_id
+    slot_uri: NCIT:C17049
+    alias: race
+    owner: Patient
+    domain_of:
+    - Patient
+    range: RaceEnum
+  patient__diagnosis:
+    name: patient__diagnosis
+    description: The primary tumor diagnosis information for the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:diagnosis
+    alias: diagnosis
+    owner: Patient
+    domain_of:
+    - Patient
+    range: PrimaryTumor
+    inlined: true
+    inlined_as_list: true
+  patient__outcome:
+    name: patient__outcome
+    description: The outcome information for the patient.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:outcome
+    alias: outcome
+    owner: Patient
+    domain_of:
+    - Patient
+    range: Outcome
+    inlined: true
+    inlined_as_list: true
+  primaryTumor__icd10_code:
+    name: primaryTumor__icd10_code
+    description: The ICD-10 code for the diagnosis, e.g. C50.9.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    close_mappings:
+    - omop:condition_source_value
+    slot_uri: oncology_brca:icd10_code
+    alias: icd10_code
+    owner: PrimaryTumor
+    domain_of:
+    - PrimaryTumor
+    range: string
+    pattern: ^[A-Z][0-9]{2}(\.[0-9])?$
+  primaryTumor__icdo3_site:
+    name: primaryTumor__icdo3_site
+    description: The ICD-O-3 site, e.g. C50.9.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:icdo3_site
+    alias: icdo3_site
+    owner: PrimaryTumor
+    domain_of:
+    - PrimaryTumor
+    range: string
+    pattern: ^[A-Z][0-9]{2}(\.[0-9])?$
+  primaryTumor__icdo3_histology:
+    name: primaryTumor__icdo3_histology
+    description: The ICD-O-3 histology code for the diagnosis, e.g. 8500/3.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:icdo3_histology
+    alias: icdo3_histology
+    owner: PrimaryTumor
+    domain_of:
+    - PrimaryTumor
+    range: string
+    pattern: ^[0-9]{4}/[0-9]$
+  primaryTumor__pam50_subtype:
+    name: primaryTumor__pam50_subtype
+    description: The PAM50 molecular subtype of the tumor, e.g. Luminal A.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:measurement
+    slot_uri: oncology_brca:pam50_subtype
+    alias: pam50_subtype
+    owner: PrimaryTumor
+    domain_of:
+    - PrimaryTumor
+    range: CancerSubTypeEnum
+  primaryTumor__tumor_stage:
+    name: primaryTumor__tumor_stage
+    description: The tumor stage at diagnosis, e.g. Stage II.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:measurement.measurement_event_id
+    slot_uri: oncology_brca:tumor_stage
+    alias: tumor_stage
+    owner: PrimaryTumor
+    domain_of:
+    - PrimaryTumor
+    range: Staging
+    inlined: true
+    inlined_as_list: true
+  staging__ajcc_stage:
+    name: staging__ajcc_stage
+    description: The AJCC stage of the tumor at diagnosis, e.g. Stage II.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:measurement.measurement_concept_id
+    slot_uri: oncology_brca:ajcc_stage
+    alias: ajcc_stage
+    owner: Staging
+    domain_of:
+    - Staging
+    range: AJCCStageEnum
+  staging__ajcc_version:
+    name: staging__ajcc_version
+    description: The version of the AJCC staging system used.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:ajcc_version
+    alias: ajcc_version
+    owner: Staging
+    domain_of:
+    - Staging
+    range: AJCCEditionEnum
+  staging__pathologic_t_stage:
+    name: staging__pathologic_t_stage
+    description: The pathologic T stage of the tumor at diagnosis, e.g. T1.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:measurement.measurement_concept_id
+    slot_uri: oncology_brca:pathologic_t_stage
+    alias: pathologic_t_stage
+    owner: Staging
+    domain_of:
+    - Staging
+    range: PathologicTStageEnum
+  staging__pathologic_n_stage:
+    name: staging__pathologic_n_stage
+    description: The pathologic N stage of the tumor at diagnosis, e.g. N0.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:measurement.measurement_concept_id
+    slot_uri: oncology_brca:pathologic_n_stage
+    alias: pathologic_n_stage
+    owner: Staging
+    domain_of:
+    - Staging
+    range: PathologicNStageEnum
+  staging__pathologic_m_stage:
+    name: staging__pathologic_m_stage
+    description: The pathologic M stage of the tumor at diagnosis, e.g. M0.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:measurement.measurement_concept_id
+    slot_uri: oncology_brca:pathologic_m_stage
+    alias: pathologic_m_stage
+    owner: Staging
+    domain_of:
+    - Staging
+    range: PathologicMStageEnum
+  outcome__os_status:
+    name: outcome__os_status
+    description: The patient is still alive or deceased.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    mappings:
+    - NCIT:C25717
+    related_mappings:
+    - omop:death
+    slot_uri: NCIT:C25717
+    alias: os_status
+    owner: Outcome
+    domain_of:
+    - Outcome
+    range: OsEnum
+  outcome__os_months:
+    name: outcome__os_months
+    description: The overall survival time for the patient in months.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    mappings:
+    - NCIT:C125201
+    slot_uri: NCIT:C125201
+    alias: os_months
+    owner: Outcome
+    domain_of:
+    - Outcome
+    range: float
+    minimum_value: 0
+  outcome__dfs_status:
+    name: outcome__dfs_status
+    description: The patient is still disease-free or has had a recurrence.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:condition_occurrence
+    - omop:episode
+    slot_uri: oncology_brca:dfs_status
+    alias: dfs_status
+    owner: Outcome
+    domain_of:
+    - Outcome
+    range: DfsEnum
+  outcome__dfs_months:
+    name: outcome__dfs_months
+    description: The disease-free survival time for the patient in months.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    mappings:
+    - NCIT:C17751
+    slot_uri: NCIT:C17751
+    alias: dfs_months
+    owner: Outcome
+    domain_of:
+    - Outcome
+    range: float
+    minimum_value: 0
+classes:
+  Cohort:
+    name: Cohort
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/Cohort
+    description: A collection of patients in a study.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slots:
+    - cohort__patients
+    attributes:
+      patients:
+        name: patients
+        description: The patients in the cohort.
+        range: Patient
+        multivalued: true
+        inlined_as_list: true
+    class_uri: oncology_brca:Cohort
+    tree_root: true
+  Patient:
+    name: Patient
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/Patient
+    description: A person with breast cancer in the TCGA BRCA cohort.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    exact_mappings:
+    - omop:person
+    slots:
+    - patient__id
+    - patient__age_at_diagnosis
+    - patient__sex
+    - patient__ethnicity
+    - patient__race
+    - patient__diagnosis
+    - patient__outcome
+    attributes:
+      id:
+        name: id
+        description: TCGA patient barcode, e.g. TCGA-3C-AALI.
+        exact_mappings:
+        - omop:person_source_value
+        identifier: true
+        pattern: ^TCGA-[A-Z0-9]{2}-[A-Z0-9]{4}$
+      age_at_diagnosis:
+        name: age_at_diagnosis
+        description: Age of the patient at diagnosis.
+        range: integer
+        minimum_value: 0
+        maximum_value: 120
+      sex:
+        name: sex
+        description: Sex of the patient.
+        close_mappings:
+        - omop:gender_concept_id
+        slot_uri: NCIT:C28421
+        range: SexEnum
+      ethnicity:
+        name: ethnicity
+        description: Ethnicity of the patient.
+        exact_mappings:
+        - omop:ethnicity_concept_id
+        slot_uri: NCIT:C93563
+        range: EthnicityEnum
+      race:
+        name: race
+        description: Race of the patient.
+        exact_mappings:
+        - omop:race_concept_id
+        slot_uri: NCIT:C17049
+        range: RaceEnum
+      diagnosis:
+        name: diagnosis
+        description: The primary tumor diagnosis information for the patient.
+        range: PrimaryTumor
+      outcome:
+        name: outcome
+        description: The outcome information for the patient.
+        range: Outcome
+    class_uri: oncology_brca:Patient
+  PrimaryTumor:
+    name: PrimaryTumor
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/PrimaryTumor
+    description: A diagnosis of breast cancer for a patient in the TCGA BRCA cohort.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    close_mappings:
+    - omop:condition_occurrence
+    slots:
+    - primaryTumor__icd10_code
+    - primaryTumor__icdo3_site
+    - primaryTumor__icdo3_histology
+    - primaryTumor__pam50_subtype
+    - primaryTumor__tumor_stage
+    attributes:
+      icd10_code:
+        name: icd10_code
+        description: The ICD-10 code for the diagnosis, e.g. C50.9.
+        close_mappings:
+        - omop:condition_source_value
+        range: string
+        pattern: ^[A-Z][0-9]{2}(\.[0-9])?$
+      icdo3_site:
+        name: icdo3_site
+        description: The ICD-O-3 site, e.g. C50.9.
+        range: string
+        pattern: ^[A-Z][0-9]{2}(\.[0-9])?$
+      icdo3_histology:
+        name: icdo3_histology
+        description: The ICD-O-3 histology code for the diagnosis, e.g. 8500/3.
+        range: string
+        pattern: ^[0-9]{4}/[0-9]$
+      pam50_subtype:
+        name: pam50_subtype
+        description: The PAM50 molecular subtype of the tumor, e.g. Luminal A.
+        related_mappings:
+        - omop:measurement
+        range: CancerSubTypeEnum
+      tumor_stage:
+        name: tumor_stage
+        description: The tumor stage at diagnosis, e.g. Stage II.
+        related_mappings:
+        - omop:measurement.measurement_event_id
+        range: Staging
+    class_uri: oncology_brca:PrimaryTumor
+  Staging:
+    name: Staging
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/Staging
+    description: The staging information for a breast cancer diagnosis.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:measurement
+    slots:
+    - staging__ajcc_stage
+    - staging__ajcc_version
+    - staging__pathologic_t_stage
+    - staging__pathologic_n_stage
+    - staging__pathologic_m_stage
+    attributes:
+      ajcc_stage:
+        name: ajcc_stage
+        description: The AJCC stage of the tumor at diagnosis, e.g. Stage II.
+        related_mappings:
+        - omop:measurement.measurement_concept_id
+        range: AJCCStageEnum
+      ajcc_version:
+        name: ajcc_version
+        description: The version of the AJCC staging system used.
+        range: AJCCEditionEnum
+      pathologic_t_stage:
+        name: pathologic_t_stage
+        description: The pathologic T stage of the tumor at diagnosis, e.g. T1.
+        related_mappings:
+        - omop:measurement.measurement_concept_id
+        range: PathologicTStageEnum
+      pathologic_n_stage:
+        name: pathologic_n_stage
+        description: The pathologic N stage of the tumor at diagnosis, e.g. N0.
+        related_mappings:
+        - omop:measurement.measurement_concept_id
+        range: PathologicNStageEnum
+      pathologic_m_stage:
+        name: pathologic_m_stage
+        description: The pathologic M stage of the tumor at diagnosis, e.g. M0.
+        related_mappings:
+        - omop:measurement.measurement_concept_id
+        range: PathologicMStageEnum
+    class_uri: oncology_brca:Staging
+  Outcome:
+    name: Outcome
+    definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/Outcome
+    description: The outcome information for a breast cancer diagnosis.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    related_mappings:
+    - omop:death
+    slots:
+    - outcome__os_status
+    - outcome__os_months
+    - outcome__dfs_status
+    - outcome__dfs_months
+    attributes:
+      os_status:
+        name: os_status
+        description: The patient is still alive or deceased.
+        related_mappings:
+        - omop:death
+        slot_uri: NCIT:C25717
+        range: OsEnum
+      os_months:
+        name: os_months
+        description: The overall survival time for the patient in months.
+        slot_uri: NCIT:C125201
+        range: float
+        minimum_value: 0
+      dfs_status:
+        name: dfs_status
+        description: The patient is still disease-free or has had a recurrence.
+        related_mappings:
+        - omop:condition_occurrence
+        - omop:episode
+        range: DfsEnum
+      dfs_months:
+        name: dfs_months
+        description: The disease-free survival time for the patient in months.
+        slot_uri: NCIT:C17751
+        range: float
+        minimum_value: 0
+    class_uri: oncology_brca:Outcome
+metamodel_version: 1.12.0
+source_file: oncology_brca_linkml.yaml
+source_file_date: '2026-12-11T14:43:36'
+source_file_size: 13172
+
