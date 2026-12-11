@@ -63,7 +63,6 @@ version = "0.1.0"
 # Namespaces
 MONDO = CurieNamespace('MONDO', 'http://purl.obolibrary.org/obo/MONDO_')
 NCIT = CurieNamespace('NCIT', 'http://purl.obolibrary.org/obo/NCIT_')
-OMOP = CurieNamespace('OMOP', 'https://ohdsi.github.io/CommonDataModel/cdm55.html#')
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
 OBO = CurieNamespace('obo', 'http://purl.obolibrary.org/obo/')
 OMOP = CurieNamespace('omop', 'https://ohdsi.github.io/CommonDataModel/cdm55.html#')
@@ -116,6 +115,7 @@ class Patient(YAMLRoot):
     sex: Optional[Union[str, "SexEnum"]] = None
     ethnicity: Optional[Union[str, "EthnicityEnum"]] = None
     race: Optional[Union[str, "RaceEnum"]] = None
+    diagnosis: Optional[Union[dict, "PrimaryTumor"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -135,12 +135,50 @@ class Patient(YAMLRoot):
         if self.race is not None and not isinstance(self.race, RaceEnum):
             self.race = RaceEnum(self.race)
 
+        if self.diagnosis is not None and not isinstance(self.diagnosis, PrimaryTumor):
+            self.diagnosis = PrimaryTumor(**as_dict(self.diagnosis))
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class PrimaryTumor(YAMLRoot):
+    """
+    A diagnosis of breast cancer for a patient in the TCGA BRCA cohort.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = ONCOLOGY_BRCA["PrimaryTumor"]
+    class_class_curie: ClassVar[str] = "oncology_brca:PrimaryTumor"
+    class_name: ClassVar[str] = "PrimaryTumor"
+    class_model_uri: ClassVar[URIRef] = ONCOLOGY_BRCA.PrimaryTumor
+
+    icd10_code: Optional[str] = None
+    icdo3_site: Optional[str] = None
+    icdo3_histology: Optional[str] = None
+    pam50_subtype: Optional[Union[str, "CancerSubTypeEnum"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.icd10_code is not None and not isinstance(self.icd10_code, str):
+            self.icd10_code = str(self.icd10_code)
+
+        if self.icdo3_site is not None and not isinstance(self.icdo3_site, str):
+            self.icdo3_site = str(self.icdo3_site)
+
+        if self.icdo3_histology is not None and not isinstance(self.icdo3_histology, str):
+            self.icdo3_histology = str(self.icdo3_histology)
+
+        if self.pam50_subtype is not None and not isinstance(self.pam50_subtype, CancerSubTypeEnum):
+            self.pam50_subtype = CancerSubTypeEnum(self.pam50_subtype)
+
         super().__post_init__(**kwargs)
 
 
 # Enumerations
 class SexEnum(EnumDefinitionImpl):
-
+    """
+    Sex of the patient.
+    """
     male = PermissibleValue(
         text="male",
         description="Male",
@@ -152,10 +190,13 @@ class SexEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="SexEnum",
+        description="Sex of the patient.",
     )
 
 class RaceEnum(EnumDefinitionImpl):
-
+    """
+    Race of the patient.
+    """
     white = PermissibleValue(
         text="white",
         description="White",
@@ -175,10 +216,13 @@ class RaceEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="RaceEnum",
+        description="Race of the patient.",
     )
 
 class EthnicityEnum(EnumDefinitionImpl):
-
+    """
+    Ethnicity of the patient.
+    """
     hispanic_or_latino = PermissibleValue(
         text="hispanic_or_latino",
         description="Hispanic or Latino",
@@ -190,6 +234,36 @@ class EthnicityEnum(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="EthnicityEnum",
+        description="Ethnicity of the patient.",
+    )
+
+class CancerSubTypeEnum(EnumDefinitionImpl):
+    """
+    PAM50 intrinsic subtypes.
+    """
+    luminal_a = PermissibleValue(
+        text="luminal_a",
+        description="Luminal A",
+        meaning=NCIT["C53554"])
+    luminal_b = PermissibleValue(
+        text="luminal_b",
+        description="Luminal B",
+        meaning=NCIT["C53555"])
+    her2_enriched = PermissibleValue(
+        text="her2_enriched",
+        description="""HER2-enriched (by gene expression). Not the same as clinical HER2-positive (IHC/ISH), so only a close match.""")
+    basal_like = PermissibleValue(
+        text="basal_like",
+        description="Basal-like",
+        meaning=NCIT["C53558"])
+    normal_like = PermissibleValue(
+        text="normal_like",
+        description="Normal breast-like",
+        meaning=NCIT["C53557"])
+
+    _defn = EnumDefinition(
+        name="CancerSubTypeEnum",
+        description="PAM50 intrinsic subtypes.",
     )
 
 # Slots
@@ -214,3 +288,21 @@ slots.patient__ethnicity = Slot(uri=NCIT.C93563, name="patient__ethnicity", curi
 
 slots.patient__race = Slot(uri=NCIT.C17049, name="patient__race", curie=NCIT.curie('C17049'),
                    model_uri=ONCOLOGY_BRCA.patient__race, domain=None, range=Optional[Union[str, "RaceEnum"]])
+
+slots.patient__diagnosis = Slot(uri=ONCOLOGY_BRCA.diagnosis, name="patient__diagnosis", curie=ONCOLOGY_BRCA.curie('diagnosis'),
+                   model_uri=ONCOLOGY_BRCA.patient__diagnosis, domain=None, range=Optional[Union[dict, PrimaryTumor]])
+
+slots.primaryTumor__icd10_code = Slot(uri=ONCOLOGY_BRCA.icd10_code, name="primaryTumor__icd10_code", curie=ONCOLOGY_BRCA.curie('icd10_code'),
+                   model_uri=ONCOLOGY_BRCA.primaryTumor__icd10_code, domain=None, range=Optional[str],
+                   pattern=re.compile(r'^[A-Z][0-9]{2}(\.[0-9])?$'))
+
+slots.primaryTumor__icdo3_site = Slot(uri=ONCOLOGY_BRCA.icdo3_site, name="primaryTumor__icdo3_site", curie=ONCOLOGY_BRCA.curie('icdo3_site'),
+                   model_uri=ONCOLOGY_BRCA.primaryTumor__icdo3_site, domain=None, range=Optional[str],
+                   pattern=re.compile(r'^[A-Z][0-9]{2}(\.[0-9])?$'))
+
+slots.primaryTumor__icdo3_histology = Slot(uri=ONCOLOGY_BRCA.icdo3_histology, name="primaryTumor__icdo3_histology", curie=ONCOLOGY_BRCA.curie('icdo3_histology'),
+                   model_uri=ONCOLOGY_BRCA.primaryTumor__icdo3_histology, domain=None, range=Optional[str],
+                   pattern=re.compile(r'^[0-9]{4}/[0-9]$'))
+
+slots.primaryTumor__pam50_subtype = Slot(uri=ONCOLOGY_BRCA.pam50_subtype, name="primaryTumor__pam50_subtype", curie=ONCOLOGY_BRCA.curie('pam50_subtype'),
+                   model_uri=ONCOLOGY_BRCA.primaryTumor__pam50_subtype, domain=None, range=Optional[Union[str, "CancerSubTypeEnum"]])

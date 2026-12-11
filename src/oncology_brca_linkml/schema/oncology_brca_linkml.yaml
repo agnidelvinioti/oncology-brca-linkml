@@ -35,7 +35,7 @@ classes:
         pattern: "^TCGA-[A-Z0-9]{2}-[A-Z0-9]{4}$"
         description: TCGA patient barcode, e.g. TCGA-3C-AALI.
         exact_mappings:
-          - OMOP:person_source_value
+          - omop:person_source_value
       age_at_diagnosis:
         range: integer
         description: Age of the patient at diagnosis.
@@ -59,11 +59,41 @@ classes:
         slot_uri: NCIT:C17049
         exact_mappings:
           - omop:race_concept_id
+      diagnosis:
+        range: PrimaryTumor
+        description:  The primary tumor diagnosis information for the patient.
     exact_mappings:
       - omop:person 
 
+  PrimaryTumor:
+    description: A diagnosis of breast cancer for a patient in the TCGA BRCA cohort.
+    attributes:
+      icd10_code:
+        range: string
+        pattern: "^[A-Z][0-9]{2}(\\.[0-9])?$"
+        description: The ICD-10 code for the diagnosis, e.g. C50.9.
+        close_mappings:
+          - omop:condition_source_value
+      icdo3_site:
+        range: string
+        pattern: "^[A-Z][0-9]{2}(\\.[0-9])?$"
+        description: The ICD-O-3 site, e.g. C50.9.
+      icdo3_histology:
+        range: string
+        pattern: "^[0-9]{4}/[0-9]$" 
+        description: The ICD-O-3 histology code for the diagnosis, e.g. 8500/3.
+      pam50_subtype:
+        range: CancerSubTypeEnum
+        description: The PAM50 molecular subtype of the tumor, e.g. Luminal A.
+        related_mappings: 
+          - omop:measurement
+    close_mappings:
+      - omop:condition_occurrence
+
 enums:
+
   SexEnum:
+    description: Sex of the patient.
     permissible_values:
       male: 
         description: Male
@@ -73,6 +103,7 @@ enums:
         meaning: NCIT:C16576
 
   RaceEnum:
+    description: Race of the patient.
     permissible_values:
       white:
         description: White
@@ -88,6 +119,7 @@ enums:
         meaning: NCIT:C41259
 
   EthnicityEnum:
+    description: Ethnicity of the patient.
     permissible_values:
       hispanic_or_latino:
         description: Hispanic or Latino  
@@ -96,4 +128,25 @@ enums:
         description: Not Hispanic or Latino
         meaning: NCIT:C41222
 
+  CancerSubTypeEnum:
+    description: PAM50 intrinsic subtypes.
+    permissible_values:
+      luminal_a:
+        description: Luminal A
+        meaning: NCIT:C53554
+      luminal_b:
+        description: Luminal B
+        meaning: NCIT:C53555
+      her2_enriched:
+        description: >-
+          HER2-enriched (by gene expression). Not the same as clinical
+          HER2-positive (IHC/ISH), so only a close match.
+        close_mappings:
+          - NCIT:C53556
+      basal_like:
+        description: Basal-like
+        meaning: NCIT:C53558
+      normal_like:
+        description: Normal breast-like
+        meaning: NCIT:C53557
   

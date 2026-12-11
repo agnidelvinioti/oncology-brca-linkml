@@ -4,3 +4,8 @@ age_at_diagnosis: -2
 sex: female
 race: white
 ethnicity: not_hispanic_or_latino
+diagnosis:
+  icd10_code: C50.9
+  icdo3_site: C50.9
+  icdo3_histology: 8500/3
+  pam50_subtype: luminal_a
