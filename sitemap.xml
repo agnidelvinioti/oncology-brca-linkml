@@ -17,6 +17,14 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/AJCCEditionEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/AJCCStageEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Boolean/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -85,6 +93,18 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/PathologicMStageEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/PathologicNStageEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/PathologicTStageEnum/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Patient/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -105,6 +125,10 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/Staging/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/String/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -122,6 +146,14 @@
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/age_at_diagnosis/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/ajcc_stage/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/ajcc_version/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -157,6 +189,18 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/pathologic_m_stage/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/pathologic_n_stage/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/pathologic_t_stage/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/patients/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -166,6 +210,10 @@
     </url>
     <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/sex/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/tumor_stage/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
 </urlset>

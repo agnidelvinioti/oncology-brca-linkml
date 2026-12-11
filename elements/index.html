@@ -570,6 +570,10 @@
 <td><a href="PrimaryTumor/">PrimaryTumor</a></td>
 <td>A diagnosis of breast cancer for a patient in the TCGA BRCA cohort</td>
 </tr>
+<tr>
+<td><a href="Staging/">Staging</a></td>
+<td>The staging information for a breast cancer diagnosis</td>
+</tr>
 </tbody>
 </table>
 <h2 id="slots">Slots</h2>
@@ -584,6 +588,14 @@
 <tr>
 <td><a href="age_at_diagnosis/">age_at_diagnosis</a></td>
 <td>Age of the patient at diagnosis</td>
+</tr>
+<tr>
+<td><a href="ajcc_stage/">ajcc_stage</a></td>
+<td>The AJCC stage of the tumor at diagnosis, e</td>
+</tr>
+<tr>
+<td><a href="ajcc_version/">ajcc_version</a></td>
+<td>The version of the AJCC staging system used</td>
 </tr>
 <tr>
 <td><a href="diagnosis/">diagnosis</a></td>
@@ -614,6 +626,18 @@
 <td>The PAM50 molecular subtype of the tumor, e</td>
 </tr>
 <tr>
+<td><a href="pathologic_m_stage/">pathologic_m_stage</a></td>
+<td>The pathologic M stage of the tumor at diagnosis, e</td>
+</tr>
+<tr>
+<td><a href="pathologic_n_stage/">pathologic_n_stage</a></td>
+<td>The pathologic N stage of the tumor at diagnosis, e</td>
+</tr>
+<tr>
+<td><a href="pathologic_t_stage/">pathologic_t_stage</a></td>
+<td>The pathologic T stage of the tumor at diagnosis, e</td>
+</tr>
+<tr>
 <td><a href="patients/">patients</a></td>
 <td>The patients in the cohort</td>
 </tr>
@@ -624,6 +648,10 @@
 <tr>
 <td><a href="sex/">sex</a></td>
 <td>Sex of the patient</td>
+</tr>
+<tr>
+<td><a href="tumor_stage/">tumor_stage</a></td>
+<td>The tumor stage at diagnosis, e</td>
 </tr>
 </tbody>
 </table>
@@ -637,12 +665,32 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="AJCCEditionEnum/">AJCCEditionEnum</a></td>
+<td>AJCC Cancer Staging Manual edition</td>
+</tr>
+<tr>
+<td><a href="AJCCStageEnum/">AJCCStageEnum</a></td>
+<td>AJCC overall stage groups</td>
+</tr>
+<tr>
 <td><a href="CancerSubTypeEnum/">CancerSubTypeEnum</a></td>
 <td>PAM50 intrinsic subtypes</td>
 </tr>
 <tr>
 <td><a href="EthnicityEnum/">EthnicityEnum</a></td>
 <td>Ethnicity of the patient</td>
+</tr>
+<tr>
+<td><a href="PathologicMStageEnum/">PathologicMStageEnum</a></td>
+<td>Distant metastasis (M) category, as recorded in TCGA PATH_M_STAGE</td>
+</tr>
+<tr>
+<td><a href="PathologicNStageEnum/">PathologicNStageEnum</a></td>
+<td>Pathologic regional lymph node (pN) category, as recorded in TCGA PATH_N_STAG...</td>
+</tr>
+<tr>
+<td><a href="PathologicTStageEnum/">PathologicTStageEnum</a></td>
+<td>Pathologic primary tumour (pT) category, as recorded in TCGA PATH_T_STAGE</td>
 </tr>
 <tr>
 <td><a href="RaceEnum/">RaceEnum</a></td>
