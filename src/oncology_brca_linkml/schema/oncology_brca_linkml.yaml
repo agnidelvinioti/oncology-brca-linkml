@@ -120,13 +120,13 @@ classes:
         range:  Staging
         description: The tumor stage at diagnosis.
         related_mappings:
-          - omop:measurement.measurement_event_id
+          - omop:measurement
       diagnosis:
         range: DiagnosisEnum
         description: The primary diagnosis of the patient.
         examples:
           - value: "MONDO:0004953"
-        exact_mappings:
+        close_mappings:
           - omop:condition_concept_id
       treatment:
         range: Treatment
@@ -439,12 +439,13 @@ enums:
   DiagnosisEnum:
     description: The primary diagnosis of the patient.
     reachable_from:
-          source_ontology: obo:mondo
-          source_nodes:
-            - MONDO:0006256
-          is_direct: false
-          relationship_types:
-            - rdfs:subClassOf
+      source_ontology: obo:mondo
+      source_nodes:
+        - MONDO:0006256
+      is_direct: false
+      relationship_types:
+        - rdfs:subClassOf
+      include_self: true
 
   YesNoEnum:
     description: A binary value Yes/No.
