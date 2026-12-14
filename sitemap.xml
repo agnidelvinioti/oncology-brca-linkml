@@ -189,6 +189,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/data_source/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/dfs_months/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -277,7 +281,15 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/retrieved_on/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/sex/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://agnidelvinioti.github.io/oncology-brca-linkml/elements/study_id/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>

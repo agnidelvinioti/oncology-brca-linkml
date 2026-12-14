@@ -1,5 +1,11 @@
 name: oncology_brca
 title: Oncology BRCA clinical model
+source: https://www.cbioportal.org/study/summary?id=brca_tcga_pan_can_atlas_2018
+see_also:
+- https://portal.gdc.cancer.gov/projects/TCGA-BRCA
+- https://gdc.cancer.gov/about-data/publications/pancanatlas
+created_by: https://orcid.org/0000-0002-2402-9444
+created_on: '2026-12-09T00:00:00+00:00'
 id: https://w3id.org/agnidelvinioti/oncology-brca
 version: 0.1.0
 imports:
@@ -776,6 +782,36 @@ enums:
         description: With tumor
         meaning: NCIT:C156849
 slots:
+  cohort__data_source:
+    name: cohort__data_source
+    description: The exact request the data downloaded from.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:data_source
+    alias: data_source
+    owner: Cohort
+    domain_of:
+    - Cohort
+    range: uri
+  cohort__study_id:
+    name: cohort__study_id
+    description: cBioPortal study identifier.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:study_id
+    alias: study_id
+    owner: Cohort
+    domain_of:
+    - Cohort
+    range: string
+  cohort__retrieved_on:
+    name: cohort__retrieved_on
+    description: When the data was downloaded.
+    from_schema: https://w3id.org/agnidelvinioti/oncology-brca
+    slot_uri: oncology_brca:retrieved_on
+    alias: retrieved_on
+    owner: Cohort
+    domain_of:
+    - Cohort
+    range: datetime
   cohort__patients:
     name: cohort__patients
     description: The patients in the cohort.
@@ -1186,8 +1222,23 @@ classes:
     description: A collection of patients in a study.
     from_schema: https://w3id.org/agnidelvinioti/oncology-brca
     slots:
+    - cohort__data_source
+    - cohort__study_id
+    - cohort__retrieved_on
     - cohort__patients
     attributes:
+      data_source:
+        name: data_source
+        description: The exact request the data downloaded from.
+        range: uri
+      study_id:
+        name: study_id
+        description: cBioPortal study identifier.
+        range: string
+      retrieved_on:
+        name: retrieved_on
+        description: When the data was downloaded.
+        range: datetime
       patients:
         name: patients
         description: The patients in the cohort.
@@ -1529,6 +1580,6 @@ classes:
     class_uri: oncology_brca:Treatment
 metamodel_version: 1.12.0
 source_file: oncology_brca_linkml.yaml
-source_file_date: '2026-12-14T14:19:04'
-source_file_size: 17118
+source_file_date: '2026-12-14T14:37:56'
+source_file_size: 17697
 
