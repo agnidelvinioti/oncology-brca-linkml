@@ -1,5 +1,8 @@
 # Valid: two real patients. TCGA-3C-AAAU covers the not-assessed values
 # (STAGE X, TX, NX, MX), recurrence and "with tumor".
+data_source: https://www.cbioportal.org/api/studies/brca_tcga_pan_can_atlas_2018/clinical-data?clinicalDataType=PATIENT&projection=SUMMARY
+study_id: brca_tcga_pan_can_atlas_2018
+retrieved_on: "2026-12-09T15:21:00Z"
 patients:
   - id: TCGA-3C-AALI
     age_at_diagnosis: 50

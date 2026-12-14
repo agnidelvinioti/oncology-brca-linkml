@@ -3,6 +3,12 @@ name: oncology_brca
 title: Oncology BRCA clinical model
 version: 0.1.0
 license: MIT
+created_by: https://orcid.org/0000-0002-2402-9444
+created_on: "2026-12-09T00:00:00Z"
+source: https://www.cbioportal.org/study/summary?id=brca_tcga_pan_can_atlas_2018
+see_also:
+  - https://portal.gdc.cancer.gov/projects/TCGA-BRCA
+  - https://gdc.cancer.gov/about-data/publications/pancanatlas
 prefixes:
   linkml: https://w3id.org/linkml/
   oncology_brca: https://w3id.org/agnidelvinioti/oncology-brca/
@@ -21,6 +27,15 @@ classes:
     tree_root: true
     description: A collection of patients in a study.
     attributes:
+      data_source: 
+        range: uri
+        description: The exact request the data downloaded from.
+      study_id:
+        range: string
+        description: cBioPortal study identifier.
+      retrieved_on:
+        range: datetime
+        description: When the data was downloaded.
       patients:
         description: The patients in the cohort.
         range: Patient

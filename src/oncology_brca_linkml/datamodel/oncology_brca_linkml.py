@@ -55,7 +55,8 @@ from rdflib import (
     URIRef
 )
 
-from linkml_runtime.linkml_model.types import Float, Integer, String
+from linkml_runtime.linkml_model.types import Datetime, Float, Integer, String, Uri
+from linkml_runtime.utils.metamodelcore import URI, XSDDateTime
 
 metamodel_version = "1.12.0"
 version = "0.1.0"
@@ -90,9 +91,21 @@ class Cohort(YAMLRoot):
     class_name: ClassVar[str] = "Cohort"
     class_model_uri: ClassVar[URIRef] = ONCOLOGY_BRCA.Cohort
 
+    data_source: Optional[Union[str, URI]] = None
+    study_id: Optional[str] = None
+    retrieved_on: Optional[Union[str, XSDDateTime]] = None
     patients: Optional[Union[dict[Union[str, PatientId], Union[dict, "Patient"]], list[Union[dict, "Patient"]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self.data_source is not None and not isinstance(self.data_source, URI):
+            self.data_source = URI(self.data_source)
+
+        if self.study_id is not None and not isinstance(self.study_id, str):
+            self.study_id = str(self.study_id)
+
+        if self.retrieved_on is not None and not isinstance(self.retrieved_on, XSDDateTime):
+            self.retrieved_on = XSDDateTime(self.retrieved_on)
+
         self._normalize_inlined_as_list(slot_name="patients", slot_type=Patient, key_name="id", keyed=True)
 
         super().__post_init__(**kwargs)
@@ -714,6 +727,15 @@ class CancerStatusEnum(EnumDefinitionImpl):
 # Slots
 class slots:
     pass
+
+slots.cohort__data_source = Slot(uri=ONCOLOGY_BRCA.data_source, name="cohort__data_source", curie=ONCOLOGY_BRCA.curie('data_source'),
+                   model_uri=ONCOLOGY_BRCA.cohort__data_source, domain=None, range=Optional[Union[str, URI]])
+
+slots.cohort__study_id = Slot(uri=ONCOLOGY_BRCA.study_id, name="cohort__study_id", curie=ONCOLOGY_BRCA.curie('study_id'),
+                   model_uri=ONCOLOGY_BRCA.cohort__study_id, domain=None, range=Optional[str])
+
+slots.cohort__retrieved_on = Slot(uri=ONCOLOGY_BRCA.retrieved_on, name="cohort__retrieved_on", curie=ONCOLOGY_BRCA.curie('retrieved_on'),
+                   model_uri=ONCOLOGY_BRCA.cohort__retrieved_on, domain=None, range=Optional[Union[str, XSDDateTime]])
 
 slots.cohort__patients = Slot(uri=ONCOLOGY_BRCA.patients, name="cohort__patients", curie=ONCOLOGY_BRCA.curie('patients'),
                    model_uri=ONCOLOGY_BRCA.cohort__patients, domain=None, range=Optional[Union[dict[Union[str, PatientId], Union[dict, Patient]], list[Union[dict, Patient]]]])
