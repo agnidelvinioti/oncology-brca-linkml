@@ -66,7 +66,9 @@ class LinkMLMeta(RootModel):
         return key in self.root
 
 
-linkml_meta = LinkMLMeta({'default_prefix': 'oncology_brca',
+linkml_meta = LinkMLMeta({'created_by': 'https://orcid.org/0000-0002-2402-9444',
+     'created_on': '2026-12-09T00:00:00+00:00',
+     'default_prefix': 'oncology_brca',
      'default_range': 'string',
      'id': 'https://w3id.org/agnidelvinioti/oncology-brca',
      'imports': ['linkml:types'],
@@ -86,6 +88,9 @@ linkml_meta = LinkMLMeta({'default_prefix': 'oncology_brca',
                                     'prefix_reference': 'https://w3id.org/agnidelvinioti/oncology-brca/'},
                   'rdfs': {'prefix_prefix': 'rdfs',
                            'prefix_reference': 'http://www.w3.org/2000/01/rdf-schema#'}},
+     'see_also': ['https://portal.gdc.cancer.gov/projects/TCGA-BRCA',
+                  'https://gdc.cancer.gov/about-data/publications/pancanatlas'],
+     'source': 'https://www.cbioportal.org/study/summary?id=brca_tcga_pan_can_atlas_2018',
      'source_file': 'src/oncology_brca_linkml/schema/oncology_brca_linkml.yaml',
      'title': 'Oncology BRCA clinical model'} )
 
@@ -466,6 +471,9 @@ class Cohort(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/agnidelvinioti/oncology-brca',
          'tree_root': True})
 
+    data_source: Optional[str] = Field(default=None, description="""The exact request the data downloaded from.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Cohort']} })
+    study_id: Optional[str] = Field(default=None, description="""cBioPortal study identifier.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Cohort']} })
+    retrieved_on: Optional[datetime ] = Field(default=None, description="""When the data was downloaded.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Cohort']} })
     patients: Optional[list[Patient]] = Field(default=None, description="""The patients in the cohort.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Cohort']} })
 
 
@@ -528,10 +536,9 @@ class PrimaryTumor(ConfiguredBaseModel):
     pam50_subtype: Optional[CancerSubTypeEnum] = Field(default=None, description="""The PAM50 molecular subtype of the tumor.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'],
          'examples': [{'value': 'her2_enriched'}],
          'related_mappings': ['omop:measurement']} })
-    tumor_stage: Optional[Staging] = Field(default=None, description="""The tumor stage at diagnosis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'],
-         'related_mappings': ['omop:measurement.measurement_event_id']} })
-    diagnosis: Optional[DiagnosisEnum] = Field(default=None, description="""The primary diagnosis of the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'],
-         'exact_mappings': ['omop:condition_concept_id'],
+    tumor_stage: Optional[Staging] = Field(default=None, description="""The tumor stage at diagnosis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor'], 'related_mappings': ['omop:measurement']} })
+    diagnosis: Optional[DiagnosisEnum] = Field(default=None, description="""The primary diagnosis of the patient.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['omop:condition_concept_id'],
+         'domain_of': ['PrimaryTumor'],
          'examples': [{'value': 'MONDO:0004953'}]} })
     treatment: Optional[Treatment] = Field(default=None, description="""The treatment information for the patient.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PrimaryTumor']} })
 
