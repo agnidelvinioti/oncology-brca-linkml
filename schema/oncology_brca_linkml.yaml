@@ -746,6 +746,7 @@ enums:
       relationship_types:
       - rdfs:subClassOf
       is_direct: false
+      include_self: true
   YesNoEnum:
     name: YesNoEnum
     definition_uri: https://w3id.org/agnidelvinioti/oncology-brca/YesNoEnum
@@ -967,7 +968,7 @@ slots:
     description: The tumor stage at diagnosis.
     from_schema: https://w3id.org/agnidelvinioti/oncology-brca
     related_mappings:
-    - omop:measurement.measurement_event_id
+    - omop:measurement
     slot_uri: oncology_brca:tumor_stage
     alias: tumor_stage
     owner: PrimaryTumor
@@ -982,7 +983,7 @@ slots:
     examples:
     - value: MONDO:0004953
     from_schema: https://w3id.org/agnidelvinioti/oncology-brca
-    exact_mappings:
+    close_mappings:
     - omop:condition_concept_id
     slot_uri: oncology_brca:diagnosis
     alias: diagnosis
@@ -1325,14 +1326,14 @@ classes:
         name: tumor_stage
         description: The tumor stage at diagnosis.
         related_mappings:
-        - omop:measurement.measurement_event_id
+        - omop:measurement
         range: Staging
       diagnosis:
         name: diagnosis
         description: The primary diagnosis of the patient.
         examples:
         - value: MONDO:0004953
-        exact_mappings:
+        close_mappings:
         - omop:condition_concept_id
         range: DiagnosisEnum
       treatment:
@@ -1528,6 +1529,6 @@ classes:
     class_uri: oncology_brca:Treatment
 metamodel_version: 1.12.0
 source_file: oncology_brca_linkml.yaml
-source_file_date: '2026-12-11T20:17:05'
-source_file_size: 17138
+source_file_date: '2026-12-14T14:19:04'
+source_file_size: 17118
 
