@@ -32,3 +32,54 @@ To list all pre-defined commands, run `just` or `just --list`.
 ## Credits
 
 This project uses the template [linkml-project-copier](https://github.com/linkml/linkml-project-copier).
+
+## ER Diagram
+
+```mermaid
+erDiagram
+Cohort {
+    uri data_source  
+    datetime retrieved_on  
+    string study_id  
+}
+Outcome {
+    CancerStatusEnum cancer_status  
+    float dfs_months  
+    DfsEnum dfs_status  
+    float os_months  
+    OsEnum os_status  
+}
+Patient {
+    string id  
+    integer age_at_diagnosis  
+    EthnicityEnum ethnicity  
+    YesNoEnum prior_malignancy  
+    RaceEnum race  
+    SexEnum sex  
+}
+PrimaryTumor {
+    DiagnosisEnum diagnosis  
+    string icd10_code  
+    string icdo3_histology  
+    string icdo3_site  
+    CancerSubTypeEnum pam50_subtype  
+}
+Staging {
+    AJCCStageEnum ajcc_stage  
+    AJCCEditionEnum ajcc_version  
+    PathologicMStageEnum pathologic_m_stage  
+    PathologicNStageEnum pathologic_n_stage  
+    PathologicTStageEnum pathologic_t_stage  
+}
+Treatment {
+    YesNoEnum neoadjuvant_therapy  
+    YesNoEnum radiation_therapy  
+}
+
+Cohort ||--}o Patient : "patients"
+Patient ||--|o Outcome : "outcome"
+Patient ||--|o PrimaryTumor : "primary_tumor"
+PrimaryTumor ||--|o Staging : "tumor_stage"
+PrimaryTumor ||--|o Treatment : "treatment"
+
+```
